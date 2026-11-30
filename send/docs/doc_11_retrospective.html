@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>11 · 项目复盘报告<span class="tag">模拟演练 · 构造示例 · GEO 内容智能体 v1.0 项目档案</span></h1><div class="meta">方法论演练档案 · 数据为构造示例 · 2026-05-06 ~ 2026-10-30（演练周期）</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-011</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v1.0</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>已评审（2026-10-30 复盘会，8 人全员参加）</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>项目负责人</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>结论先行</h2>
+<p><strong>这个项目成功了，但不是按计划成功的。</strong></p>
+<ul>
+<li>结果：12/12 验收通过，续签 80%，成本降 70%，事实错误率从 11.8% 压到 3.4%；</li>
+<li>代价：工期 +30 天（+14%），两次事故（Prompt 直改、数据越权），1 次 GA 主动推迟；</li>
+<li><strong>最值钱的不是交付物，是三条被验证的方法论</strong>：① 评测集先行；② 先归因后调优；③ 回滚能力是上线前置条件。</li>
+<li><strong>最该被记住的教训</strong>：两次事故都不是能力问题，是<strong>流程没给紧急情况留合法出口</strong>，人就绕开了流程。PM 的职责是修流程，不是追责人。</li>
+</ul>
+<hr />
+<h2>1. 目标达成（量化对照）</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>目标</th>
+<th>实际</th>
+<th>达成率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交付范围</td>
+<td>6 意图 / 8 工具</td>
+<td>6/8</td>
+<td>100%</td>
+<td>一键分发被拒（合规）</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>错误率 ≤4%</td>
+<td>3.4%</td>
+<td>118%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>效率</td>
+<td>周期 ≤40 min</td>
+<td>28 min</td>
+<td>143%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>≤¥1.20/篇</td>
+<td>¥0.94</td>
+<td>128%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>业务</td>
+<td>续签 ≥60%</td>
+<td>80%</td>
+<td>133%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>进度</td>
+<td>10-30 结项</td>
+<td>10-30</td>
+<td>100%</td>
+<td>但中间推迟 30 天</td>
+</tr>
+<tr>
+<td>预算</td>
+<td>¥160.4 万</td>
+<td>¥152.8 万</td>
+<td>节余 4.7%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>五个质量/效率指标超额，进度靠 buffer 兜住。</strong> 这不是「计划得好」，是「计划留了余量 + 敢在质量门前停下来」。</p>
+<h2>2. Keep · 做对了什么（3 条，都可复用）</h2>
+<h3>K1 · 评测集先于开发 24 天</h3>
+<p>M1（06-09）就把 240 条评测集做完，比第一个可用版本早 24 天。</p>
+<p><strong>价值</strong>：① 每次改动有基准线，不用凭感觉判断「改好了吗」；② 开发知道「什么叫做对」，返工减少——R1 到 R2 两周内通过率 68.4%→76.1%，若没有基准线，这 7.7pp 无法归因到具体改动；③ 验收时客户质疑「凭什么说效果好」，直接给样本与判定方法，<strong>争议变成讨论</strong>。</p>
+<p><strong>反例</strong>：如果按传统做法「开发完了再写测试用例」，R4 那次 5.6% 的卡点会变成「专家吵架」，因为没有共同基准。</p>
+<h3>K2 · R4 卡点：先归因、后调优</h3>
+<p>09-11 评测 5.6% 未过门，团队两个直觉都是错的（产品要「先上线」，工程要「再调 Prompt」）。</p>
+<p>PM 的动作：<strong>停下调优，先做归因</strong>。18 条错误样本逐条分类 → 50% 是召回缺失，28% 才是 Prompt，17% 是源文档矛盾。</p>
+<p><strong>结果</strong>：14 天里 9 天做混合检索（CR-02）+ 补文档，5 天做 Prompt，最终 3.9% 过门。如果按工程直觉调两周 Prompt，最多修 28%，<strong>永远过不了门</strong>。</p>
+<p><strong>可复用规则</strong>：<strong>质量不达标时，禁止直接调模型/Prompt，必须先做错误归因，按根因分配工作量。</strong> 这条规则建议写进公司所有 AI 项目的方法论。</p>
+<h3>K3 · 三层回滚 + 热修通道</h3>
+<ul>
+<li>三层回滚（Prompt / 知识库 / 模型）在 GA 前各演练一次：4 / 26 / 21 分钟，全部达标；</li>
+<li>实际用上 4 次（3 次 Prompt 回滚、1 次模型回滚），<strong>每次都保住了一次客户交付</strong>；</li>
+<li>热修通道让「紧急修复」有合规路径，W05 之后再没发生「直改线上」。</li>
+</ul>
+<p><strong>关键认知</strong>：AI 系统的回滚不是「代码回滚」，是<strong>版本三元组回滚</strong>。只回滚代码没用，Prompt 和知识库还是新的。</p>
+<h2>3. Problem · 做砸了什么（3 条，含问责）</h2>
+<h3>P1 · 数据越权事故（最严重）</h3>
+<p>08-21 缓存键漏 <code>brand_id</code>，客户 B 报告出现客户 A 产品名 1 次。影响 1 次任务、已重跑并书面说明。</p>
+<p><strong>为什么是最严重</strong>：B 端客户能容忍「模型不聪明」，不能容忍「数据串号」。前者是产品问题，后者是<strong>信任问题</strong>，且合同里是无限赔偿条款。</p>
+<p><strong>问责结论</strong>：不追个人责任（缓存键设计在技术方案评审中已通过，是评审机制缺陷），但<strong>PM 承担流程责任</strong>——需求规格以「意图」为维度组织，导致缓存、队列、日志这类<strong>技术横切面</strong>没有归属人，评审时无人负责。</p>
+<h3>P2 · Prompt 直改事故（流程缺陷）</h3>
+<p>06-12 工程为修排版 bug 直改线上 Prompt，3 天后 I4 贬损率 0.4%→2.7%，1 份 beta 稿出现竞品暗示性表述。</p>
+<p><strong>根因不是纪律</strong>：当时流程只允许「完整评测后上线」，而排版 bug 影响客户当天交付，工程只有两个选择——违规直改，或者延期交付。<strong>流程没给紧急情况留出口，绕开流程是必然的。</strong></p>
+<h3>P3 · 进度偏差 +30 天，buffer 设计不合理</h3>
+<table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>+4 d</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>+5 d</td>
+</tr>
+<tr>
+<td>M4 GA</td>
+<td>+14 d</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>+7 d</td>
+</tr>
+</tbody>
+</table>
+<p><strong>问题不在偏差本身</strong>（质量门触发的推迟是对的），而在<strong>buffer 放在了总工期末尾，而不是每个质量门之前</strong>。结果：每次推迟都要重排客户沟通，客户感知是「一直在延」，实际是「一直在修质量」。</p>
+<p><strong>改进</strong>：下个项目把 buffer 拆成 3 段（M2 前 / M4 前 / M5 前），每段 7 天，对外承诺用「区间」而非「日期」。</p>
+<h2>4. 5 Why（两条深挖）</h2>
+<h3>Why Chain A：为什么到 GA 前才发现质量不达标？</h3>
+<ol>
+<li>为什么 R4 才暴露 5.6%？→ 因为前三轮只记录了通过率，没做错误分类；</li>
+<li>为什么不分类？→ 因为评测报告模板只要求「指标 + 阈值 + 结论」；</li>
+<li>为什么模板是这样？→ 因为照搬了传统测试报告（通过/失败二元）；</li>
+<li>为什么会照搬？→ 因为评测由测试同学兼岗，习惯「判定」而非「诊断」；</li>
+<li><strong>根因</strong>：<strong>指标体系只承担「裁判」职能，没承担「诊断」职能</strong>。指标一旦只用来卡门，团队就会把精力放在「怎么过门」而不是「怎么变好」。</li>
+</ol>
+<p><strong>对策（已落地）</strong>：评测报告强制加「错误归因表」一节，任何未达标必须先出归因，再谈方案。</p>
+<h3>Why Chain B：为什么会数据串号？</h3>
+<ol>
+<li>为什么串号？→ 缓存键漏 <code>brand_id</code>；</li>
+<li>为什么评审没发现？→ 技术方案评审只看架构合理性，不逐字段核对隔离属性；</li>
+<li>为什么不核对？→ 需求规格里没有「缓存」这一项；</li>
+<li>为什么没有？→ 需求以 6 类意图组织，缓存/队列/日志/配额等横切面无归属条目；</li>
+<li><strong>根因</strong>：<strong>AI 需求用「意图」组织，天然漏掉技术横切面</strong>。传统需求用「功能模块」组织，横切面至少还挂在模块下；意图式组织没有这个兜底。</li>
+</ol>
+<p><strong>对策（已落地）</strong>：需求规格强制附「横切关注点清单」——数据隔离 / 缓存 / 队列与配额 / 审计日志 / 降级路由 / 成本计量，<strong>每项必须有归属人和验收方式</strong>。</p>
+<blockquote>
+<p>这两条 5 Why 是本项目最有价值的产出。它们不是「下次注意」，是<strong>改了两份模板</strong>。</p>
+</blockquote>
+<h2>5. 六条量化教训（可直接搬去下一个项目）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>教训</th>
+<th>量化依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AI 项目固定留 <strong>15–20% 工期 buffer</strong>，且拆到每个质量门前</td>
+<td>实际 buffer 消耗 21 天 = 计划工期 14%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>评测投入不低于总人月的 <strong>15%</strong></td>
+<td>实际 8/44.4 = 18%；传统项目测试 8–10% 不够用</td>
+</tr>
+<tr>
+<td>3</td>
+<td>质量不达标时，<strong>归因工作量 ≥ 调优工作量</strong></td>
+<td>R4 归因 2 天，避免了 14 天无效调优</td>
+</tr>
+<tr>
+<td>4</td>
+<td>回滚必须<strong>三层演练</strong>，未演练的回滚等于没有</td>
+<td>演练 4/26/21 min，实战用上 4 次</td>
+</tr>
+<tr>
+<td>5</td>
+<td>成本曲线是质量曲线的<strong>前哨</strong>，提前 3–5 天预警</td>
+<td>R04 模型漂移靠成本+哨兵集 2 天发现</td>
+</tr>
+<tr>
+<td>6</td>
+<td>两次事故均源于<strong>流程缺合法出口</strong>，非能力不足</td>
+<td>2/2 事故的根因都是流程</td>
+</tr>
+</tbody>
+</table>
+<h2>6. 方法论沉淀：AI 智能体项目 PM 与传统 PM 的六个差异</h2>
+<p>（这段是给下一个项目、也是给面试官看的）</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>差异</th>
+<th>传统做法</th>
+<th>AI 项目必须改成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>需求</strong></td>
+<td>功能清单 + 用例</td>
+<td>任务-意图-工具-判定四元组 + 拒答边界 + 横切面清单</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>进度</strong></td>
+<td>人天估算 + 关键路径</td>
+<td>数据-评测-调优循环驱动，buffer 前置到质量门</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>质量</strong></td>
+<td>用例通过率</td>
+<td>分布指标 + 阈值 + 样本量 + 双盲抽检 + 归因表</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>变更</strong></td>
+<td>需求变更控制</td>
+<td>Prompt / 知识库 / 模型任一变化都是变更，须回归评测</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>上线</strong></td>
+<td>发布 + 回滚脚本</td>
+<td>三层版本回滚 + 在线评测 + 抽检 + 熔断</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>成本</strong></td>
+<td>人力与采购</td>
+<td>Token 单位经济 + 成本即质量前哨</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话总结</strong>：传统 PM 管的是「<strong>把确定的事做完</strong>」，AI 项目 PM 管的是「<strong>让不确定的事可被度量、可被回滚、可被交付</strong>」。</p>
+<h2>7. 如果重来一次（三个具体动作）</h2>
+<ol>
+<li><strong>M1 就建横切面清单</strong>，把数据隔离/缓存/审计/配额逐项指定归属人 → 可避免 P1 事故（省掉 1 次客户信任损失 + 约 5 人日的救火）；</li>
+<li><strong>评测报告模板第一版就带归因表</strong> → R3 就能发现召回问题，GA 不必推迟 14 天（省 ¥8.2 万人力）；</li>
+<li><strong>buffer 拆三段前置</strong> → 客户感知从「一直延」变成「按区间交付」，沟通成本降一半。</li>
+</ol>
+<h2>8. 对我个人（PM 自评，三条）</h2>
+<ol>
+<li><strong>做对的</strong>：在 R4 卡点时顶住了「先上线」的压力，坚持归因。这是这个项目最正确的一个决定，也是最难的一个——因为它意味着我要去跟客户说「要晚两周」。</li>
+<li><strong>做错的</strong>：P1 事故的根因在我——需求模板是我定的，「以意图组织」是我拍的，横切面漏项是我的责任，不是工程的。<strong>流程漏洞的第一责任人永远是设计流程的人。</strong></li>
+<li><strong>要改的</strong>：我对「进度压力」的传导太软。M3 推迟 5 天时我没有升级到创始人，自己扛了，结果 M4 的 14 天推迟变成了「突然的坏消息」。<strong>坏消息要早说，早说才有选择权。</strong></li>
+</ol>
+<h2>9. 给下一个项目的五条硬规则（已写入团队规范）</h2>
+<ol>
+<li>评测集未冻结，不进入开发；</li>
+<li>质量门未过，不上线，不接受「先上后补」；</li>
+<li>三层回滚未演练，不算具备上线能力；</li>
+<li>任何 Prompt / 知识库 / 模型变更，必须附回归评测报告；</li>
+<li>未达标先归因，归因报告未出，不讨论方案。</li>
+</ol>
+<div class="foot">本档案为方法论模拟演练，全部业务数字为构造示例，用于演示 AI 项目的档案体系与指标口径</div>
+</body></html>

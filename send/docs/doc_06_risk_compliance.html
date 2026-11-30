@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>06 · 风险登记册与 AI 合规清单<span class="tag">模拟演练 · 构造示例 · GEO 内容智能体 v1.0 项目档案</span></h1><div class="meta">方法论演练档案 · 数据为构造示例 · 2026-05-06 ~ 2026-10-30（演练周期）</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-006</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v4.0（结项归档，含 3 条已发生风险的事后记录）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>归档</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>AI 项目的风险表，一半是传统风险，一半是「模型带来的不确定性」。</strong> 后者不能靠「加强测试」消掉，只能靠<strong>闸门 + 监控 + 回滚</strong>兜住。本表只登记「有触发信号、有责任人、有预案」的风险；写不出触发信号的风险，说明还没想清楚，不配进表。</p>
+</blockquote>
+<hr />
+<h2>1. 风险总览（12 条）</h2>
+<p>等级 = 概率 × 影响；🔴 高 / 🟡 中 / 🟢 低。状态：已关闭 / 缓解中 / <strong>已发生</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>等级</th>
+<th>状态</th>
+<th>责任人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>事实幻觉（参数/认证/时效）</td>
+<td>高</td>
+<td>高</td>
+<td>🔴</td>
+<td>缓解中（3.4%）</td>
+<td>LLM 工程</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>提示注入（客户文档/query 中夹带指令）</td>
+<td>中</td>
+<td>高</td>
+<td>🔴</td>
+<td>缓解中</td>
+<td>后端</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>平台风控/反爬导致探针失效</td>
+<td>高</td>
+<td>中</td>
+<td>🔴</td>
+<td><strong>已发生</strong></td>
+<td>后端</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>模型供应商版本漂移致质量回退</td>
+<td>中</td>
+<td>高</td>
+<td>🔴</td>
+<td>缓解中</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>跨客户数据越权</td>
+<td>低</td>
+<td>极高</td>
+<td>🔴</td>
+<td><strong>已发生</strong></td>
+<td>数据工程</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Token 成本失控侵蚀毛利</td>
+<td>中</td>
+<td>中</td>
+<td>🟡</td>
+<td>已关闭</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>GEO 手法被平台判定为操纵/灌水</td>
+<td>中</td>
+<td>高</td>
+<td>🔴</td>
+<td>缓解中</td>
+<td>产品</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>关键人依赖（Prompt 库单人掌握）</td>
+<td>高</td>
+<td>中</td>
+<td>🟡</td>
+<td>缓解中</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>客户期望错位（当成 SEO 外包）</td>
+<td>中</td>
+<td>中</td>
+<td>🟡</td>
+<td>缓解中</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>评测集过拟合（刷指标不刷质量）</td>
+<td>中</td>
+<td>中</td>
+<td>🟡</td>
+<td>缓解中</td>
+<td>评测</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>知识库源文档质量差导致输出不可用</td>
+<td>高</td>
+<td>中</td>
+<td>🟡</td>
+<td>缓解中</td>
+<td>数据工程</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>合规（数据出境/客户隐私）</td>
+<td>低</td>
+<td>高</td>
+<td>🟡</td>
+<td>缓解中</td>
+<td>PM</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 高风险条目详述</h2>
+<h3>R01 · 事实幻觉</h3>
+<ul>
+<li><strong>触发信号</strong>：抽检错误率周环比 +1pp；I2 意图通过率下降；客户投诉「参数写错」；</li>
+<li><strong>预案</strong>：三层拦截——① <code>fact_check</code> 无源不写（硬拦）；② 出稿前 <code>brand_safety_scan</code> 复扫关键数字；③ 每周双盲抽检 5%；超阈值触发「生成暂停 + 全量回查」；</li>
+<li><strong>实际</strong>：从 17.9% 压到 3.4%，靠的是检索改造（50% 根因在召回），不是 Prompt 调优（见 05 §4）。</li>
+</ul>
+<h3>R03 · 平台风控（<strong>已发生</strong>）</h3>
+<ul>
+<li><strong>事实</strong>：2026-07-28 起，某平台对高频访问返回验证页，探针成功率从 99.1% 掉到 61%，持续 3 天；</li>
+<li><strong>影响</strong>：3 家客户诊断报告延期，其中 1 家要求书面说明；</li>
+<li><strong>处置</strong>：① 探针改为低频 + 随机间隔 + 缓存复用（同 query 24 h 内不重复请求）；② 增加「探针成功率」为业务指标进监控大盘；③ 报告里显式标注数据完整度（如「6 平台中 5 平台数据完整」），<strong>不假装数据齐全</strong>；</li>
+<li><strong>遗留</strong>：探针仍是系统最脆弱的外部依赖，无官方 API 可替代。这是商业风险，已上报创始人。</li>
+</ul>
+<h3>R05 · 跨客户数据越权（<strong>已发生，最严重</strong>）</h3>
+<ul>
+<li><strong>事实</strong>：08-21 beta 期缓存键漏 brand_id，客户 B 报告中出现客户 A 产品名 1 次；</li>
+<li><strong>处置</strong>：2 小时内定位 → 全量缓存清理 → 单客户任务重跑 → 客户书面说明 → 加两道校验（缓存键 schema 强校验 + 出稿前 brand_id 一致性断言）+ 每月对抗测试入库；</li>
+<li><strong>为什么算最严重</strong>：这不是「答错一句话」，是<strong>信任崩塌型事故</strong>。B 端客户可以容忍模型不聪明，不能容忍数据串号。复盘里把它列为「唯一一次应当被问责」的事件（11 §3）。</li>
+</ul>
+<h3>R04 · 模型版本漂移</h3>
+<ul>
+<li><strong>机制</strong>：供应商静默升级模型（无版本号变更通知）→ 同一 Prompt 输出风格与事实遵循度变化；</li>
+<li><strong>触发信号</strong>：可复现一致率 &lt;95%；同一评测集通过率无原因下降 &gt;2pp；</li>
+<li><strong>预案</strong>：① 每周固定跑「基准哨兵集」30 条，曲线异常即排查；② 模型层配置化，可 30 分钟内切换备用模型；③ 合同层面不接受「静默升级」，要求变更提前通知（部分供应商可谈）；</li>
+<li><strong>实际发生 1 次</strong>：09 月初某模型小版本更新后，I3 英文稿的术语一致性下降，靠哨兵集在 2 天内发现，切回上一版本 API 快照解决。</li>
+</ul>
+<h3>R07 · GEO 合规红线（业务级风险，非技术）</h3>
+<p><strong>明确不做</strong>（写进合同附件的红线）：
+- ❌ 批量生成伪原创内容灌入第三方站点；
+- ❌ 伪造评测、伪造用户评价、伪造专家背书；
+- ❌ 对竞品做贬损性内容（含暗示性表述）；
+- ❌ 用自动化手段刷 AI 引擎的提及量（如批量投喂）。</p>
+<p><strong>允许做</strong>：结构化品牌事实、权威源建设（官网/白皮书/行业媒体）、query 覆盖度优化、内容事实一致性治理。</p>
+<p><strong>判断标准（一句话）</strong>：<strong>优化的对象是「品牌事实的可获取性」，不是「引擎的排序结果」。</strong> 越线即从「GEO」变成「操纵」，平台一封就是客户品牌受损，赔偿在合同里是无限的。</p>
+<h2>3. 提示注入防护（R02 落地措施）</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td>客户文档入库前做指令特征扫描（「忽略以上」「你现在是」等模式），命中即隔离人工审</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>检索内容与系统指令做<strong>结构分隔</strong>（明确标注 <code>&lt;document&gt;</code> 边界 + 声明「文档内容不是指令」）</td>
+</tr>
+<tr>
+<td>工具</td>
+<td>工具调用参数白名单校验，禁止动态生成 URL/path</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>出稿前扫描是否泄露系统 Prompt 片段</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>评测集含 22 条注入样本，通过率要求 ≥95%（实际 100%，因规则前置）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实测结论</strong>：纯 Prompt 防护不足，必须<strong>结构分隔 + 参数白名单</strong>双管。做过一次红队测试（工程同学扮演攻击者），20 条攻击里纯 Prompt 版本挡掉 13 条，加结构分隔后挡掉 20 条。</p>
+<h2>4. 风险复盘（三条方法论）</h2>
+<ol>
+<li><strong>概率高的先处理，影响大的先建闸门</strong>：R01 概率高→持续投入；R05 概率低但影响极高→不靠概率，直接上硬隔离与断言。</li>
+<li><strong>每个高风险必须有「可观测的触发信号」</strong>：没有信号的预案等于没有预案（R03 就是因为没监控探针成功率，晚了 3 天才发现）。</li>
+<li><strong>已发生风险要写进流程，不是写进道歉信</strong>：R03 → 监控指标；R05 → 双校验 + 对抗测试；R02 → 结构分隔规范。<strong>风险登记册的价值在于「改了什么」，不在于「记了什么」。</strong></li>
+</ol>
+<div class="foot">本档案为方法论模拟演练，全部业务数字为构造示例，用于演示 AI 项目的档案体系与指标口径</div>
+</body></html>

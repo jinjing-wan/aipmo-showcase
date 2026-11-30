@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>10 · 验收与结项报告<span class="tag">模拟演练 · 构造示例 · GEO 内容智能体 v1.0 项目档案</span></h1><div class="meta">方法论演练档案 · 数据为构造示例 · 2026-05-06 ~ 2026-10-30（演练周期）</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-010</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v1.0（终版）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>已签署</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>验收方</td>
+<td>创始人 / 产品负责人 / 5 家 pilot 客户</td>
+</tr>
+<tr>
+<td>签署日期</td>
+<td>2026-10-30</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. 交付物清单（含 AI 特有资产）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>交付物</th>
+<th>形态</th>
+<th>归属</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GEO Agent v1.0 / v1.1 服务</td>
+<td>部署于生产</td>
+<td>工程</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Prompt 库（9 组 / 47 版本）</strong></td>
+<td>版本库 + 台账</td>
+<td>工程</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>知识库快照（5 品牌 / 41,200 chunk）</strong></td>
+<td>索引 + 快照</td>
+<td>数据</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>评测集 v1.2（380 条）</strong></td>
+<td>数据 + 判定说明</td>
+<td>评测</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>5</td>
+<td>行为契约（04）</td>
+<td>文档</td>
+<td>产品</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>6</td>
+<td>监控大盘 + 告警（9 指标）</td>
+<td>系统</td>
+<td>运维</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>7</td>
+<td>回滚手册 + 三层演练记录</td>
+<td>文档</td>
+<td>运维</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>8</td>
+<td>客户交付说明（含局限披露）</td>
+<td>文档</td>
+<td>PM</td>
+<td>已交付</td>
+</tr>
+<tr>
+<td>9</td>
+<td>项目档案 01–10</td>
+<td>文档</td>
+<td>PM</td>
+<td>已交付</td>
+</tr>
+</tbody>
+</table>
+<p>第 2/3/4 项是本项目区别于传统项目的核心交付物——<strong>它们不是「开发过程产物」，是「可复用的生产资产」</strong>，v1.2 及后续客户交付直接复用。</p>
+<h2>2. 验收对照（12 项，逐项判定）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>验收项</th>
+<th>标准</th>
+<th>实际</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6 类意图全覆盖</td>
+<td>100% 实现</td>
+<td>6/6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td>每类意图通过率</td>
+<td>≥85%（I6 ≥95%）</td>
+<td>91.1%–98.6%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td>整体评测通过率</td>
+<td>≥90%</td>
+<td>94.2%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td>事实错误率</td>
+<td>≤4.0%</td>
+<td>3.4%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td>品牌安全违规</td>
+<td>≤1.5/千篇</td>
+<td>1.1/千篇</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td>单篇成本</td>
+<td>≤¥1.20</td>
+<td>¥0.94</td>
+<td>✅ 超额</td>
+</tr>
+<tr>
+<td>7</td>
+<td>P95 时延</td>
+<td>≤180 s</td>
+<td>164 s</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>8</td>
+<td>工具调用成功率</td>
+<td>≥97%</td>
+<td>98.2%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>9</td>
+<td>可复现一致率</td>
+<td>≥95%</td>
+<td>96.4%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>10</td>
+<td>三层回滚演练</td>
+<td>各 1 次成功</td>
+<td>4/26/21 min</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>11</td>
+<td>客户可用确认</td>
+<td>≥4/5 家</td>
+<td>5/5 家</td>
+<td>✅ 超额</td>
+</tr>
+<tr>
+<td>12</td>
+<td>数据隔离对抗测试</td>
+<td>0 泄露</td>
+<td>修复后连续 3 月 0 泄露</td>
+<td>✅ 有条件（曾发生 1 次，见 06 R05）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>12/12 通过，其中 2 项有条件通过</strong>（第 12 项带事故记录；第 4 项依赖抽检口径而非全量）。</p>
+<h2>3. 尚未完成 / 遗留问题（6 项，不掩盖）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>遗留</th>
+<th>影响</th>
+<th>计划</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>无多轮对话记忆</td>
+<td>客户追问需重开任务</td>
+<td>v1.2</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>参数类事实错误仍占 45%</td>
+<td>参数密集客户体感差</td>
+<td>v1.2 专项</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Prompt 库单人掌握（R08）</td>
+<td>关键人离开风险</td>
+<td>Q1 完成双人交接 + 文档化</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>探针依赖公开界面（R03）</td>
+<td>平台规则变更即受影响</td>
+<td>无解，商业侧对冲</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>引用命中率样本仅 5 家</td>
+<td>不能对外承诺效果</td>
+<td>扩到 30 家后重测</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>多语种仅中英</td>
+<td>欧洲客户无法接</td>
+<td>按商业需求排</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 客户验收意见（5 家）</h2>
+<table>
+<thead>
+<tr>
+<th>客户</th>
+<th>结论</th>
+<th>主要意见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 消费电子出海</td>
+<td>通过</td>
+<td>诊断证据链是最大价值；希望多语言</td>
+</tr>
+<tr>
+<td>B 家用电器</td>
+<td>通过（有条件）</td>
+<td>数据越权事件后要求季度安全审计</td>
+</tr>
+<tr>
+<td>C 宠物食品</td>
+<td>通过</td>
+<td>生成速度满意，希望一键分发（已拒，见 CR-01）</td>
+</tr>
+<tr>
+<td>D 工业工具</td>
+<td>通过</td>
+<td>参数准确性要求高，L2 遗留影响其体感</td>
+</tr>
+<tr>
+<td>E 美妆个护</td>
+<td>通过</td>
+<td>品牌安全规则有效，希望增加平台维度</td>
+</tr>
+</tbody>
+</table>
+<p><strong>续签</strong>：5 家中 4 家续签（80%），超目标（≥60%）。未续签的 D 客户因内部预算冻结，非产品原因。</p>
+<h2>5. 移交清单</h2>
+<table>
+<thead>
+<tr>
+<th>移交对象</th>
+<th>内容</th>
+<th>完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运维</td>
+<td>监控大盘、告警规则、回滚手册、值班表</td>
+<td>✅ 含联合演练 1 次</td>
+</tr>
+<tr>
+<td>产品</td>
+<td>Prompt 台账、评测集、badcase 池</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>知识库血缘文档、更新 SOP、快照管理</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>财务/商务</td>
+<td>成本模型、单位经济、报价参考</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2>6. 结项结论</h2>
+<p><strong>建议结项。</strong> 理由：
+1. 12 项验收全部通过，业务目标（续签 80%）与质量目标（3.4%）双达标；
+2. 预算节余 4.7%，人力零超支；
+3. 核心资产（Prompt 库 / 知识库 / 评测集）已具备复用能力，v1.2 的启动成本显著低于 v1.0；
+4. 遗留 6 项均已定责定档，不构成结项障碍。</p>
+<p><strong>但有两个前提必须写进结论</strong>：① R08（关键人依赖）未闭环前，不允许接超过 3 家新客户；② 引用命中率在样本扩到 30 家前，<strong>不得用于对外承诺</strong>。</p>
+<div class="foot">本档案为方法论模拟演练，全部业务数字为构造示例，用于演示 AI 项目的档案体系与指标口径</div>
+</body></html>

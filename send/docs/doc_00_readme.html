@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>GEO 内容智能体 v1.0 · 项目档案（模拟演练）<span class="tag">模拟演练 · 构造示例 · GEO 内容智能体 v1.0 项目档案</span></h1><div class="meta">方法论演练档案 · 数据为构造示例 · 2026-05-06 ~ 2026-10-30（演练周期）</div></div>
+<blockquote>
+<p><strong>案例属性：模拟演练</strong> ｜ 本档案为按「AI 项目管理经理」岗位场景构造的<strong>模拟项目复盘材料</strong>，用于面试演练与方法论演示，<strong>不代表真实雇主交付物，不得作为在职经历对外声明</strong>。
+<strong>构造目的</strong>：把传统 PM 的文档体系，改造成 AI 智能体项目真正需要的交付物形态，并给出可被追问、可被证伪的数字。
+<strong>建档日期</strong>：2026-11-29 ｜ 项目模拟周期：2026-05-06 ～ 2026-10-30（171 天）</p>
+</blockquote>
+<hr />
+<h2>一、这个项目在做什么（一句话）</h2>
+<p>给 某 GEO（生成式引擎优化）平台加一颗「会干活的大脑」：把<strong>品牌知识库 → 多平台 AI 引擎可见性诊断 → GEO 内容生成 → 品牌安全自检</strong>串成一条智能体流水线，让运营同学从「手工查 6 个 AI 平台 + 手写稿」变成「看诊断报告 + 审核签发」。</p>
+<p>对应公司四条产品线的<strong>前三条</strong>（知识库底座 / RAG 内容生成 / AI 问答诊断），第四条「智能体工作流」本项目只做垂直切片，不做通用平台。</p>
+<h2>二、和传统项目最大的差别（面试必被追问的点）</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>传统软件项目</th>
+<th>本项目（AI 智能体）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求载体</td>
+<td>功能清单</td>
+<td><strong>任务-意图-工具-判定</strong>四元组 + 边界条件（拒答/澄清/转人工）</td>
+</tr>
+<tr>
+<td>交付物</td>
+<td>代码 + 说明书</td>
+<td>代码 + <strong>Prompt 库 + 知识库快照 + 评测集</strong>（三件套，缺一不可版本化）</td>
+</tr>
+<tr>
+<td>验收方式</td>
+<td>功能点通过</td>
+<td><strong>分布上的质量</strong>：固定评测集 + 指标阈值 + 置信区间 + 人工双盲抽检</td>
+</tr>
+<tr>
+<td>排期驱动</td>
+<td>人天估算</td>
+<td><strong>数据-评测-调优</strong>循环驱动，含 30% 探索性 buffer（不可压缩）</td>
+</tr>
+<tr>
+<td>最大风险</td>
+<td>需求变更、资源</td>
+<td><strong>幻觉、提示注入、模型版本漂移、成本漂移、平台规则变更</strong></td>
+</tr>
+<tr>
+<td>上线动作</td>
+<td>发布</td>
+<td><strong>灰度 + 在线评测 + 抽检 + 一键回滚（Prompt/知识库/模型三层）</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>三、档案索引</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>文件</th>
+<th>性质</th>
+<th>关键内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>01_项目章程.md</code></td>
+<td>立项基线</td>
+<td>目标、成功标准、干系人、预算、里程碑、WBS 一级</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>02_Agent任务定义与需求规格.md</code></td>
+<td>需求基线</td>
+<td>6 类意图、8 个工具、权限矩阵、非功能需求、验收口径</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>03_RAG知识库与数据治理规范.md</code></td>
+<td>数据资产</td>
+<td>切片策略、血缘、隔离、时效、embedding 版本迁移</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>04_Prompt与行为契约版本台账.md</code></td>
+<td>AI 特有资产</td>
+<td>行为契约、Prompt 版本矩阵、变更-回归规则</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>05_评测体系与评测报告.md</code></td>
+<td>质量证据</td>
+<td>380 条评测集构成、6 轮评测曲线、双盲抽检方法</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>06_风险登记册与AI合规清单.md</code></td>
+<td>风险管理</td>
+<td>12 条风险、GEO 合规红线、提示注入防护</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>07_成本模型与单位经济.md</code></td>
+<td>商业闭环</td>
+<td>单篇成本 ¥3.10→¥0.94 的拆解与模型路由</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>08_灰度发布与线上监控SOP.md</code></td>
+<td>运行保障</td>
+<td>三级告警、在线评测、回滚开关、值班与升级</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>09_周报与变更记录合集.md</code></td>
+<td>过程留痕</td>
+<td>5 期周报摘录 + 5 张变更单（含 1 次 GA 推迟）</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>10_验收与结项报告.md</code></td>
+<td>交付确认</td>
+<td>12 项验收对照、遗留问题、签署</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>11_项目复盘报告.md</code></td>
+<td><strong>核心</strong></td>
+<td>目标达成、5Why、量化教训、方法论沉淀</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议阅读顺序（面试前 15 分钟）</strong>：README → 11 复盘 → 05 评测 → 09 周报（看 CR-03 那次 GA 推迟怎么处理）→ 07 成本。</p>
+<h2>四、核心结果看板（全套档案数字统一以此为准）</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>基线</th>
+<th>目标</th>
+<th>实际</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEO 内容稿生产周期</td>
+<td>4.5 h/篇</td>
+<td>≤40 min</td>
+<td><strong>28 min</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>事实错误率（双盲抽检 1,240 篇）</td>
+<td>11.8%</td>
+<td>≤4.0%</td>
+<td><strong>3.4%</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>引用命中率（AI 引擎提及/引用品牌，4 周窗口）</td>
+<td>31%</td>
+<td>≥55%</td>
+<td><strong>58%</strong></td>
+<td>达成（n=5 客户，样本局限已披露）</td>
+</tr>
+<tr>
+<td>品牌安全违规（每千篇）</td>
+<td>6.2</td>
+<td>≤1.5</td>
+<td><strong>1.1</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>首稿人工修改率</td>
+<td>—</td>
+<td>≤35%</td>
+<td><strong>31%</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>单篇生成成本</td>
+<td>¥3.10</td>
+<td>≤¥1.20</td>
+<td><strong>¥0.94</strong></td>
+<td>超额</td>
+</tr>
+<tr>
+<td>工具调用成功率</td>
+<td>—</td>
+<td>≥97%</td>
+<td><strong>98.2%</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>P95 端到端时延（1,200 字 + 3 平台适配）</td>
+<td>—</td>
+<td>≤180 s</td>
+<td><strong>164 s</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>客户满意度（5 家 pilot 季度回访）</td>
+<td>—</td>
+<td>≥4.0/5</td>
+<td><strong>4.3/5</strong></td>
+<td>达成</td>
+</tr>
+<tr>
+<td>预算执行</td>
+<td>预算 ¥160.4 万</td>
+<td>—</td>
+<td>实际 ¥152.8 万</td>
+<td>节余 4.7%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>没达成 / 打折的（复盘里写清楚）</strong>：
+- 多平台「一键分发」被合规否决，延后至 v1.2（见 CR-01）；
+- GA 因评测未达标推迟 14 天（见 CR-03）；
+- 引用命中率只有 5 家客户样本，统计效力不足，不能对外当结论用（见 05 §5）。</p>
+<h2>五、使用建议</h2>
+<ul>
+<li>面试被问「你怎么管 AI 项目」→ 先讲 <strong>三件套版本化</strong>，再讲 <strong>评测集是验收基准</strong>，最后讲 <strong>回滚能力</strong>，三点足够立住。</li>
+<li>被追问「数字哪来的」→ 打开 05 和 07，指标定义、样本量、抽检方法、成本拆解都在里面。</li>
+<li><strong>不要背数字</strong>，要背「为什么这个数字会这样」。数字会被追问穿，逻辑不会。</li>
+</ul>
+<div class="foot">本档案为方法论模拟演练，全部业务数字为构造示例，用于演示 AI 项目的档案体系与指标口径</div>
+</body></html>
