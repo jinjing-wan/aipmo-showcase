@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>07 · 成本模型与单位经济<span class="tag">模拟演练 · Trendee GEO 智能体 v1.0 项目档案</span></h1><div class="meta">AI PMO 方法论演练档案 · TRD-PM 系列 · 2026-05-06 ~ 2026-10-30</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-007</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v2.0</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>归档</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>PM + 后端</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>先说结论：AI 项目里，Token 不是成本大头，人力才是。</strong> 本项目单篇 Token 成本 ¥0.94，人工审核 28 分钟约 ¥56——<strong>Token 只占单篇交付成本的 1.7%</strong>。所以「为了省 Token 大改架构」通常是伪优化；真正的杠杆在「把人工审核时间从 4.5 小时压到 28 分钟」，那才是 84% 的降本。</p>
+</blockquote>
+<hr />
+<h2>1. 单篇成本拆解（三个版本对比）</h2>
+<table>
+<thead>
+<tr>
+<th>成本项</th>
+<th>v1.0（07-03）</th>
+<th>GA（09-25）</th>
+<th>v1.1（10-23）</th>
+<th>降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检索（query embedding + rerank）</td>
+<td>¥0.09</td>
+<td>¥0.05</td>
+<td>¥0.04</td>
+<td>−56%</td>
+</tr>
+<tr>
+<td>生成（2 次调用：大纲 + 成稿）</td>
+<td>¥2.41</td>
+<td>¥0.98</td>
+<td>¥0.62</td>
+<td><strong>−74%</strong></td>
+</tr>
+<tr>
+<td>自检（fact_check + safety 双扫描）</td>
+<td>¥0.52</td>
+<td>¥0.26</td>
+<td>¥0.21</td>
+<td>−60%</td>
+</tr>
+<tr>
+<td>平台探针分摊</td>
+<td>¥0.08</td>
+<td>¥0.07</td>
+<td>¥0.07</td>
+<td>−13%</td>
+</tr>
+<tr>
+<td><strong>合计/篇</strong></td>
+<td><strong>¥3.10</strong></td>
+<td><strong>¥1.36</strong></td>
+<td><strong>¥0.94</strong></td>
+<td><strong>−70%</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>2. 生成成本降 74% 是怎么来的（别写成「用了更便宜的模型」）</h2>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>贡献</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型路由</td>
+<td>−54%</td>
+<td>按子任务难度分级：大纲/摘要/改写 → 轻量模型（约占 62% 调用量，单价约旗舰 1/8）；事实核查与终稿 → 旗舰模型</td>
+</tr>
+<tr>
+<td>上下文裁剪</td>
+<td>−12%</td>
+<td>注入 chunk 从 Top-20 收到 Top-6 + rerank 精选，输入 token 降 58%</td>
+</tr>
+<tr>
+<td>Prompt 缓存命中</td>
+<td>−8%</td>
+<td>系统提示词前缀稳定化，缓存命中率 71%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>−74%</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>路由的质量代价必须量化</strong>：把 62% 调用下沉轻量模型后，I3 通过率一度掉 1.8pp，通过「轻量模型只做大纲、旗舰模型做终稿」的拆分补回 1.4pp，净损失 0.4pp。<strong>这 0.4pp 是用「成本降 74%」换的，值不值由商业侧判定，PM 的责任是把它摆在台面上。</strong></p>
+<h2>3. 单位经济（单客户月度）</h2>
+<p>假设单客户月产 120 篇（pilot 客户实际区间 60–210 篇）：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>金额</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型与探针成本</td>
+<td>¥113</td>
+<td>120 × ¥0.94</td>
+</tr>
+<tr>
+<td>人力（审核 + 客户沟通）</td>
+<td>¥6,720</td>
+<td>120 × 28 min × ¥120/h</td>
+</tr>
+<tr>
+<td>交付成本合计</td>
+<td>¥6,833</td>
+<td>—</td>
+</tr>
+<tr>
+<td>较改造前（4.5 h/篇）</td>
+<td>¥64,800</td>
+<td>人力 ¥64,800 + 模型少量</td>
+</tr>
+<tr>
+<td><strong>人力降幅</strong></td>
+<td><strong>−84%</strong></td>
+<td>这是本项目的核心经济价值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量级判断</strong>：模型成本占交付成本 1.7%，人力占 98.3%。所以——
+- 想降本：优化<strong>审核流程</strong>（模板化、批量审、风险分级只审高风险段），不是优化模型单价；
+- 想扩规模：模型成本可忽略，<strong>瓶颈是审核人力与探针配额</strong>；
+- 想涨价：卖的是「可复现的诊断证据链」，不是「生成速度」。</p>
+<h2>4. 预算执行与实际节余</h2>
+<table>
+<thead>
+<tr>
+<th>科目</th>
+<th>预算</th>
+<th>实际</th>
+<th>差异原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型 API</td>
+<td>¥14.0 万</td>
+<td>¥8.9 万</td>
+<td>路由 + 缓存，单价降 70%</td>
+</tr>
+<tr>
+<td>探针与三方数据</td>
+<td>¥4.0 万</td>
+<td>¥2.7 万</td>
+<td>低频化 + 缓存复用</td>
+</tr>
+<tr>
+<td>标注/评测外包</td>
+<td>¥6.0 万</td>
+<td>¥4.8 万</td>
+<td>评测平台自建，人工量减少</td>
+</tr>
+<tr>
+<td><strong>小计</strong></td>
+<td><strong>¥24.0 万</strong></td>
+<td><strong>¥16.4 万</strong></td>
+<td><strong>−31.7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>节余 ¥7.6 万全部回流到 v1.1 的 embedding 迁移（¥1.7 万）与评测集扩容（¥2.1 万），剩余作为 v1.2 预算结转。</p>
+<h2>5. 成本监控（进大盘的三个数）</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>阈值</th>
+<th>告警动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单篇成本 7 日移动均值</td>
+<td>&gt;¥1.20</td>
+<td>通知 PM + LLM 工程，查路由配置与上下文长度</td>
+</tr>
+<tr>
+<td>单客户日消耗</td>
+<td>&gt;预算 150%</td>
+<td>限流 + 客户沟通</td>
+</tr>
+<tr>
+<td>缓存命中率</td>
+<td>&lt;60%</td>
+<td>检查 Prompt 前缀稳定性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么单篇成本要进监控</strong>：成本异常往往是质量异常的<strong>前兆</strong>——重试变多、上下文变长，通常意味着检索变差或模型行为漂移。把成本和质量的曲线放一起看，能提前 3–5 天发现问题（R04 就是这么抓到的）。这是 AI 项目里「成本指标兼具质量指标功能」的特殊性。</p>
+<div class="foot">本档案为模拟演练材料，用于方法论演示，不代表真实雇主交付物</div>
+</body></html>

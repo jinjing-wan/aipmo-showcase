@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>03 · RAG 知识库与数据治理规范<span class="tag">模拟演练 · Trendee GEO 智能体 v1.0 项目档案</span></h1><div class="meta">AI PMO 方法论演练档案 · TRD-PM 系列 · 2026-05-06 ~ 2026-10-30</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-003</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v1.3（2026-08-20 加入 embedding 迁移方案）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>执行中</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>数据/知识工程 + PM</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>知识库不是「把文档塞进向量库」。</strong> 在 AI 智能体项目里，知识库是<strong>交付物</strong>，它有自己的版本号、验收标准、回滚快照和变更记录。客户看到的每一句「事实」，都应当能追回到某篇源文档的某一段。</p>
+</blockquote>
+<hr />
+<h2>1. 资产规模（pilot 5 家客户）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源文档</td>
+<td>2,860 篇（产品手册 812 / 官网页面 1,046 / 白皮书 214 / 新闻稿 388 / FAQ 400）</td>
+</tr>
+<tr>
+<td>切片（chunk）</td>
+<td>41,200 条</td>
+</tr>
+<tr>
+<td>切片策略</td>
+<td>800 ± 120 token，overlap 15%，按语义段落边界切（不切断表格行）</td>
+</tr>
+<tr>
+<td>元数据字段</td>
+<td>doc_id、brand_id、doc_type、language、publish_date、source_url、version、confidential</td>
+</tr>
+<tr>
+<td>embedding</td>
+<td>text-embedding-v3（v1.0）→ v4（v1.1，见 §5）</td>
+</tr>
+<tr>
+<td>检索</td>
+<td>纯向量（v1.0）→ 混合检索 BM25 + 向量 + rerank（v1.1，见 CR-02）</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 数据隔离（硬红线）</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>措施</th>
+<th>校验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储</td>
+<td>按 brand_id 分区，物理隔离索引</td>
+<td>每月对抗测试</td>
+</tr>
+<tr>
+<td>检索</td>
+<td>query 强制注入 brand_id 过滤，<strong>过滤在检索前而非结果后</strong></td>
+<td>代码评审 + 注入测试</td>
+</tr>
+<tr>
+<td>缓存</td>
+<td>缓存键含 brand_id，禁止跨品牌复用</td>
+<td>每周抽查</td>
+</tr>
+<tr>
+<td>生成</td>
+<td>上下文只装本品牌 chunk，越界即中断</td>
+<td>审计日志</td>
+</tr>
+<tr>
+<td>评测</td>
+<td>评测集样本脱敏，不进生产检索空间</td>
+<td>环境隔离</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一次真实问题（已修复）</strong>：8 月 beta 期发现缓存键漏了 brand_id，导致客户 B 的诊断结论里出现过客户 A 的产品名 1 次。属<strong>数据越权（R05 风险实际发生）</strong>，影响 1 次任务、已向客户说明并重跑。此后加了两道校验：缓存键 schema 强校验 + 出稿前 brand_id 一致性断言。<strong>这是复盘里「最该被问责的一次」</strong>（见 11 §3）。</p>
+<h2>3. 数据血缘与可溯源</h2>
+<p>每一句输出的事实断言，必须能落到：</p>
+<pre><code>输出句 → 引用 chunk_id 列表 → 源文档 doc_id + 页码/段落 → 原始 URL + 抓取时间 + 文档版本
+</code></pre>
+<ul>
+<li><strong>无源不写</strong>：<code>fact_check</code> 找不到支撑 chunk 的断言，一律标记「待人工确认」，不允许模型自行补全；</li>
+<li><strong>时效标记</strong>：<code>publish_date</code> 超过 18 个月的文档，检索时降权 30%，并在报告中提示「依据较旧」；</li>
+<li><strong>冲突处理</strong>：同一事实在 2 篇文档中矛盾时（常见于新旧产品参数），优先取 <code>publish_date</code> 最新 + 官方来源优先级（官网 &gt; 手册 &gt; 新闻稿），并在报告中列出冲突，<strong>不静默择一</strong>。</li>
+</ul>
+<h2>4. 数据更新机制</h2>
+<table>
+<thead>
+<tr>
+<th>触发</th>
+<th>动作</th>
+<th>时效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户上传新文档</td>
+<td>增量切片入库，版本 +1</td>
+<td>2 h 内</td>
+</tr>
+<tr>
+<td>官网爬取变更</td>
+<td>差异比对 → 受影响 chunk 重嵌入</td>
+<td>每日 02:00</td>
+</tr>
+<tr>
+<td>客户撤回文档</td>
+<td>软删除 + 索引重建 + 缓存失效</td>
+<td>4 h 内</td>
+</tr>
+<tr>
+<td>检索质量下降告警</td>
+<td>触发全量重嵌入评估</td>
+<td>按需</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键约束</strong>：任何入库都生成<strong>新版本快照</strong>，旧快照保留 90 天。线上每次任务记录所用快照版本，出问题可精确回滚到「那次任务用的那一版知识库」。</p>
+<h2>5. embedding 版本迁移（v1.1 的关键工程）</h2>
+<p><strong>为什么迁</strong>：v3 在中文长尾产品参数上的召回率不理想，v4 在同一测试集上召回 +6.8pp。</p>
+<p><strong>迁移策略（不做一次性切换）</strong>：</p>
+<ol>
+<li>影子索引：新旧两套索引并存，双跑 2 周，只比对不生效；</li>
+<li>差异分析：抽 500 条 query，比对 Top-10 命中差异，人工判定 v4 是否真的更好（防止指标涨但体感降）；</li>
+<li>灰度切换：按客户 10% → 50% → 100%，每档观察 3 天；</li>
+<li>回滚预案：索引双写保留 30 天，一键切回 v3；</li>
+<li>成本：重嵌入 41,200 chunk，¥1.7 万，2.5 天完成。</li>
+</ol>
+<p><strong>结论</strong>：v4 上线后，I2（知识库问答）意图通过率 84.3% → 91.1%，是 v1.1 最大单项收益。</p>
+<h2>6. 知识库验收标准（交付客户的三个数字）</h2>
+<table>
+<thead>
+<tr>
+<th>标准</th>
+<th>口径</th>
+<th>v1.0 实际</th>
+<th>v1.1 实际</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>覆盖率</td>
+<td>客户提供的品牌事实点中，可被检索命中的比例</td>
+<td>88.6%</td>
+<td>93.4%</td>
+</tr>
+<tr>
+<td>溯源完整率</td>
+<td>输出断言中能给出 chunk 级引用的比例</td>
+<td>96.2%</td>
+<td>99.1%</td>
+</tr>
+<tr>
+<td>冲突检出率</td>
+<td>人工构造的 30 组矛盾事实，被正确识别并提示的比例</td>
+<td>73.3%</td>
+<td>90.0%</td>
+</tr>
+</tbody>
+</table>
+<p>覆盖率不追 100%——<strong>客户文档本身就有缺口，追 100% 等于逼模型编造</strong>。这条写进客户交付说明，用来管理期望。</p>
+<div class="foot">本档案为模拟演练材料，用于方法论演示，不代表真实雇主交付物</div>
+</body></html>

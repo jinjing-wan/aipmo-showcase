@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>08 · 灰度发布与线上监控 SOP<span class="tag">模拟演练 · Trendee GEO 智能体 v1.0 项目档案</span></h1><div class="meta">AI PMO 方法论演练档案 · TRD-PM 系列 · 2026-05-06 ~ 2026-10-30</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-008</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v2.3（补入 Prompt 热修通道）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>执行中（结项后移交运维）</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>后端 + PM</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>AI 系统上线的定义不是「部署完成」，是「具备三层回滚能力 + 在线评测 + 抽检机制」。</strong> 没有这三样，上线就是把不确定性直接交给客户。</p>
+</blockquote>
+<hr />
+<h2>1. 三层回滚（核心设计）</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>回滚动作</th>
+<th>生效时间</th>
+<th>触发人</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt 层</td>
+<td>切回上一个 prompt_set 版本</td>
+<td>&lt;5 min</td>
+<td>值班工程</td>
+<td>冒烟 20 条</td>
+</tr>
+<tr>
+<td>知识库层</td>
+<td>切回上一索引快照（保留 90 天）</td>
+<td>&lt;30 min</td>
+<td>数据工程</td>
+<td>溯源抽查 10 条</td>
+</tr>
+<tr>
+<td>模型层</td>
+<td>切备用模型 / 回上一 API 快照</td>
+<td>&lt;30 min</td>
+<td>值班工程</td>
+<td>哨兵集 30 条</td>
+</tr>
+<tr>
+<td>业务层</td>
+<td>单客户熔断（降级为「仅诊断，不生成」）</td>
+<td>&lt;5 min</td>
+<td>PM</td>
+<td>客户通知</td>
+</tr>
+</tbody>
+</table>
+<p><strong>演练要求</strong>：GA 前必须完成<strong>三层各一次真实回滚演练</strong>（在 pilot 客户之外的环境，用真实数据），记录耗时与业务影响。本项目演练结果：Prompt 4 min / 知识库 26 min / 模型 21 min，全部达标。</p>
+<h2>2. 灰度阶梯</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>范围</th>
+<th>停留</th>
+<th>放行条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0 内部</td>
+<td>3 个自有品牌</td>
+<td>5 天</td>
+<td>评测集通过率 ≥90%，无 P0/P1</td>
+</tr>
+<tr>
+<td>S1 单客户</td>
+<td>pilot 1 家，10% 任务量</td>
+<td>3 天</td>
+<td>抽检错误率 ≤基线 +1pp</td>
+</tr>
+<tr>
+<td>S2 半量</td>
+<td>5 家客户，50% 任务量</td>
+<td>5 天</td>
+<td>客户无重大投诉</td>
+</tr>
+<tr>
+<td>S3 全量</td>
+<td>全部 pilot 客户</td>
+<td>—</td>
+<td>指标连续 5 天稳定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每档必须写「放行结论」并落到台账</strong>，不允许「观察一下感觉可以就扩」——这是灰度最常见的失效原因。</p>
+<h2>3. 监控指标与三级告警</h2>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>判定</th>
+<th>响应</th>
+<th>通知对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0</strong></td>
+<td>数据越权 / 品牌安全重大违规 / 服务全不可用</td>
+<td>立即回滚 + 15 min 内响应</td>
+<td>创始人 + PM + 值班</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>事实错误率 7 日均值 &gt;5%，或工具成功率 &lt;95%</td>
+<td>2 h 内定位，当日给方案</td>
+<td>PM + 工程</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>单篇成本 &gt;¥1.20，或 P95 时延 &gt;180 s，或探针成功率 &lt;90%</td>
+<td>次工作日处理</td>
+<td>值班工程</td>
+</tr>
+</tbody>
+</table>
+<p><strong>监控大盘必含 9 个指标</strong>：任务成功率、工具调用成功率、P95 时延、单篇成本、事实错误率（抽检）、品牌安全违规数、探针成功率、缓存命中率、回滚次数。</p>
+<p>其中「<strong>探针成功率</strong>」是 R03 事故后新增的——之前没人看这个数，掉了 3 天才发现。</p>
+<h2>4. 在线评测（上线后质量不能靠猜）</h2>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>频率</th>
+<th>量</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哨兵集</td>
+<td>每日 03:00</td>
+<td>30 条固定样本</td>
+<td>抓模型漂移（R04）</td>
+</tr>
+<tr>
+<td>线上采样评测</td>
+<td>每日</td>
+<td>200 条真实任务，judge 预筛 + 人工复核 20%</td>
+<td>抓分布漂移</td>
+</tr>
+<tr>
+<td>双盲抽检</td>
+<td>每周</td>
+<td>当周产出 5%</td>
+<td>事实错误率的权威口径</td>
+</tr>
+<tr>
+<td>客户反馈回流</td>
+<td>实时</td>
+<td>badcase 自动入池</td>
+<td>补评测集（v1.2 的 60 条来源）</td>
+</tr>
+<tr>
+<td>可复现重放</td>
+<td>每周</td>
+<td>20 条历史任务重跑</td>
+<td>一致率 ≥95%</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 变更窗口与热修通道</h2>
+<ul>
+<li><strong>常规变更</strong>：每周二/四 14:00–17:00，Prompt / 知识库 / 模型配置变更需提前一天提 CR 并附评测报告；</li>
+<li><strong>冻结期</strong>：客户重大活动前 3 天、月末结算前 1 天，禁止非紧急变更；</li>
+<li><strong>热修通道（2026-06 事故后新增）</strong>：</li>
+<li>适用：P0/P1 且影响客户交付；</li>
+<li>要求：值班工程 + PM 双签 → 直接上线 → <strong>24 h 内补评测</strong>；</li>
+<li>未补评测：<strong>系统自动回滚到热修前版本</strong>（用 CI 定时任务强制执行，不靠人记）。</li>
+</ul>
+<blockquote>
+<p>这条是 W05 事故的直接产物：当时流程只允许「完整评测后才能改」，遇到线上排版 bug 就只能违规直改。<strong>流程没有给紧急情况留合规出口，人就一定会绕开流程。</strong> PM 的责任是修流程，不是罚人。</p>
+</blockquote>
+<h2>6. 值班与交接</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>值班</td>
+<td>工程 2 人轮值（工作日 9:00–21:00），夜间 P0 电话</td>
+</tr>
+<tr>
+<td>交接</td>
+<td>每日 10:00 站会 15 min，看大盘 9 指标</td>
+</tr>
+<tr>
+<td>事故复盘</td>
+<td>P0/P1 事故 48 h 内出 RCA，进风险册（06）</td>
+</tr>
+<tr>
+<td>结项移交</td>
+<td>全部 SOP + 回滚手册 + 值班表移交运维，含一次联合演练</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 上线检查单（Go-Live Checklist，逐项签字）</h2>
+<ul>
+<li>[x] 评测集 v1.1 全部意图过阈值</li>
+<li>[x] 三层回滚演练完成（4 / 26 / 21 min）</li>
+<li>[x] 9 项监控指标接大盘，三级告警联通</li>
+<li>[x] 审计日志留存 180 天，字段完整（prompt_set / kb_snapshot / model）</li>
+<li>[x] 数据隔离对抗测试通过（含缓存键）</li>
+<li>[x] 品牌安全规则库 v3.0 上线，含绝对化用语 128 条</li>
+<li>[x] 客户交付说明含「数据完整度」与「局限披露」两节</li>
+<li>[x] 5 家客户中 4 家书面确认可用</li>
+<li>[x] 值班表生效，P0 联系链验证</li>
+<li>[x] 熔断开关演练（单客户降级为仅诊断）</li>
+</ul>
+<div class="foot">本档案为模拟演练材料，用于方法论演示，不代表真实雇主交付物</div>
+</body></html>

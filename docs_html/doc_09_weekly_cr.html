@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>09 · 周报摘录与变更记录合集<span class="tag">模拟演练 · Trendee GEO 智能体 v1.0 项目档案</span></h1><div class="meta">AI PMO 方法论演练档案 · TRD-PM 系列 · 2026-05-06 ~ 2026-10-30</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-009</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v1.5</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>归档</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>只摘 5 期（含 2 次事故、1 次 GA 决策），完整周报 24 期存于项目库。<strong>周报模板固定六段</strong>：结果（数字）/ 偏差（原因）/ 决策（待定事项）/ 风险变化 / 下周承诺 / 需上级支持。少于六段的周报，说明在写感想，不是在管项目。</p>
+</blockquote>
+<hr />
+<h2>一、周报摘录</h2>
+<h3>W02（2026-05-15）· 立项期</h3>
+<p><strong>结果</strong>：章程 v1.0 批准；WBS 一级 7 个工作包拆解完成；pilot 客户锁定 5 家（消费电子/家电/宠物食品/工业工具/美妆个护）。
+<strong>偏差</strong>：需求访谈原定 8 家，实际 5 家，因 3 家客户对接人休假 → 影响：意图样本不足，I3 样本从 60 降到 55。
+<strong>决策</strong>：评测集先按 240 条冻结，不等客户访谈补齐（理由：评测集必须早于开发，缺的样本用内部构造补）。
+<strong>风险变化</strong>：新增 R09（客户期望错位）——首访有 2 家客户把本项目理解成「SEO 代运营」。
+<strong>下周承诺</strong>：意图分类 v0.1 + 评测集框架。
+<strong>需支持</strong>：请创始人在客户沟通会上明确「我们卖的是诊断与可复现证据，不是排名承诺」。</p>
+<h3>W06（2026-06-12）· Prompt 直改事故周 🔴</h3>
+<p><strong>结果</strong>：Alpha 环境打通，6 类意图冒烟通过 5 类；I5 合规自检尚未接入。
+<strong>偏差（事故）</strong>：06-12 工程为修排版问题<strong>直改线上 Prompt</strong>，未评测；3 天后 I4 贬损率 0.4% → 2.7%，1 份 beta 稿出现竞品暗示性表述。品牌安全违规从 6.2/千篇升到 11.4。
+<strong>处置</strong>：5 分钟回滚 → 客户沟通 → 加 Git Hook 门禁（Prompt 变更必须过 CI 评测）。
+<strong>根因</strong>：流程没有为紧急修复留合规通道。
+<strong>决策</strong>：开「热修通道」——双签上线 + 24 h 内补评测 + 逾期自动回滚（见 08 §5）。
+<strong>风险变化</strong>：R02 提示注入新增 22 条样本入评测集。
+<strong>下周承诺</strong>：I5 接入、评测流水线全自动化。
+<strong>需支持</strong>：无（本次是流程问题，PM 已闭环）。</p>
+<h3>W16（2026-08-21）· 数据越权事故周 🔴</h3>
+<p><strong>结果</strong>：Beta 全量 5 家客户；事实错误率 6.2%；首稿人工修改率 38%。
+<strong>偏差（事故）</strong>：08-21 缓存键漏 brand_id，客户 B 报告出现客户 A 产品名 1 次 → 判定为<strong>数据越权（R05 实际发生）</strong>。
+<strong>处置</strong>：2 h 定位、全量缓存清理、单客户重跑、书面说明；加缓存键 schema 强校验 + 出稿前 brand_id 一致性断言；每月对抗测试。
+<strong>决策</strong>：把「数据隔离」从技术需求升级为<strong>验收硬门</strong>（章程 §3 第 5 条同步修订）。
+<strong>风险变化</strong>：R05 关闭（措施落地），新增 R10（评测集过拟合）。
+<strong>下周承诺</strong>：混合检索上线（CR-02）。
+<strong>需支持</strong>：请创始人批准对客户 B 的补偿方案（免费 2 个月 + 一次专项诊断）。</p>
+<h3>W21（2026-09-25）· GA 决策周</h3>
+<p><strong>结果</strong>：R5 评测整体通过率 91.9%，事实错误率 3.9%，单篇成本 ¥1.36，GA 门 6 项全过 → 灰度 10% 放行。
+<strong>偏差</strong>：GA 较计划推迟 14 天（CR-03）。
+<strong>关键决策过程</strong>：
+- 09-11 R4 结果 5.6% 未过门，产品侧主张「先上线再补」，工程侧主张「再调两周 Prompt」；
+- PM 决策：<strong>先归因不调优</strong>。18 条错误样本逐条看，50% 是召回问题 → 转做混合检索 + 补文档；
+- 09-25 R5 复测 3.9%，过门。
+<strong>风险变化</strong>：R03 探针失效已发生（07-28），加低频化 + 成功率监控。
+<strong>下周承诺</strong>：S1→S2 灰度，客户 Demo 3 场。
+<strong>需支持</strong>：无。</p>
+<h3>W23（2026-10-16）· v1.1 收尾</h3>
+<p><strong>结果</strong>：embedding v4 迁移完成（召回 +6.8pp），I2 通过率 84.3% → 91.1%；成本降至 ¥0.94；评测集扩至 380 条。
+<strong>偏差</strong>：v1.1 晚 7 天（迁移灰度多留了 3 天，成本 ¥1.7 万，PM 认为值得）。
+<strong>决策</strong>：v1.2 范围只收三件——多轮记忆、参数类事实专项、多语种评估；<strong>其他全部拒</strong>。
+<strong>风险变化</strong>：R08 关键人依赖仍未解决（Prompt 库仍单人掌握），列结项遗留。
+<strong>下周承诺</strong>：结项材料 + 复盘。
+<strong>需支持</strong>：请批准 v1.2 只做三件事，其余需求进 backlog。</p>
+<hr />
+<h2>二、变更记录（5 张 CR，全部评审通过）</h2>
+<h3>CR-01 · 范围变更：客户要求「一键多平台分发」</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出</td>
+<td>pilot 客户 A（08-04）</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>范围（客户驱动）</td>
+</tr>
+<tr>
+<td>诉求</td>
+<td>生成稿件后自动分发到各内容平台</td>
+</tr>
+<tr>
+<td>评估</td>
+<td>技术可行（2 周），但<strong>触碰合规红线</strong>：自动分发 + 批量投喂易被判定为操纵（R07）</td>
+</tr>
+<tr>
+<td>决策</td>
+<td><strong>拒绝自动分发</strong>；改为「导出 + 人工确认 + 分发清单建议」</td>
+</tr>
+<tr>
+<td>依据</td>
+<td>06 §2 合规红线；合同赔偿条款开放</td>
+</tr>
+<tr>
+<td>影响</td>
+<td>客户 A 满意度短期下降，但在 09 月回访中认可该决策（「你们比我们更在意风险」）</td>
+</tr>
+<tr>
+<td>批准</td>
+<td>创始人 + PM（08-06）</td>
+</tr>
+</tbody>
+</table>
+<h3>CR-02 · 技术变更：RAG 从纯向量改混合检索 + rerank</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出</td>
+<td>数据工程（08-25）</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>技术方案</td>
+</tr>
+<tr>
+<td>动因</td>
+<td>R4 归因显示 50% 事实错误源于召回缺失</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>BM25 + 向量混合召回 + rerank Top-6；+9 人日</td>
+</tr>
+<tr>
+<td>资源置换</td>
+<td>前端「诊断报告图表 3.0」砍为 2.0，释放 3 人日；其余用 buffer 吸收</td>
+</tr>
+<tr>
+<td>效果</td>
+<td>I2 通过率 +6.8pp，事实错误率 5.6% → 3.9%</td>
+</tr>
+<tr>
+<td>批准</td>
+<td>PM + 产品（08-26）</td>
+</tr>
+</tbody>
+</table>
+<h3>CR-03 · 排期变更：GA 推迟 14 天</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出</td>
+<td>PM（09-11）</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>排期（质量门触发）</td>
+</tr>
+<tr>
+<td>动因</td>
+<td>R4 事实错误率 5.6%，未达 4.0% 门槛</td>
+</tr>
+<tr>
+<td>方案对比</td>
+<td>① 按原期上线 + 事后修（风险：客户已签「事实准确」条款）② 推迟 14 天做归因修复（成本：¥8.2 万人力）③ 缩范围上线（砍 I4 竞品对标）</td>
+</tr>
+<tr>
+<td>决策</td>
+<td><strong>方案 ②</strong>。理由：I4 是客户 A 的核心诉求不能砍；带 5.6% 错误率上线等于把赔偿风险留给公司</td>
+</tr>
+<tr>
+<td>影响</td>
+<td>客户 A 的发布计划顺延 2 周，PM 亲自沟通，提供提前诊断报告作为补偿</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>09-25 达 3.9%，事后客户 A 追加 1 个品牌</td>
+</tr>
+<tr>
+<td>批准</td>
+<td>创始人（09-12）</td>
+</tr>
+</tbody>
+</table>
+<h3>CR-04 · 架构变更：模型路由</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出</td>
+<td>LLM 工程（09-05）</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>架构 / 成本</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>按子任务分级路由；62% 调用下沉轻量模型</td>
+</tr>
+<tr>
+<td>质量代价</td>
+<td>I3 通过率净损失 0.4pp（已量化披露）</td>
+</tr>
+<tr>
+<td>效果</td>
+<td>生成成本 −54%（叠加裁剪与缓存共 −74%）</td>
+</tr>
+<tr>
+<td>批准</td>
+<td>PM（09-08），质量代价由 PM 承担决策责任</td>
+</tr>
+</tbody>
+</table>
+<h3>CR-05 · 技术变更：embedding v3 → v4 迁移</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出</td>
+<td>数据工程（10-02）</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>技术 / 数据资产</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>影子索引双跑 2 周 → 灰度 10/50/100% → 保留 30 天回滚</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>¥1.7 万，2.5 天重嵌入</td>
+</tr>
+<tr>
+<td>效果</td>
+<td>召回 +6.8pp，I2 通过率 +6.8pp</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>双索引期成本 +18%，可接受</td>
+</tr>
+<tr>
+<td>批准</td>
+<td>PM + 创始人（10-03）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>三、变更管理小结</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>变更单总数</td>
+<td>5</td>
+</tr>
+<tr>
+<td>范围类</td>
+<td>1（且为拒绝）</td>
+</tr>
+<tr>
+<td>技术类</td>
+<td>3</td>
+</tr>
+<tr>
+<td>排期类</td>
+<td>1</td>
+</tr>
+<tr>
+<td>范围蔓延次数</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>客户驱动变更占比</td>
+<td>20%（1/5）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：5 张 CR 里 3 张是「为达标而改方案」，不是「客户加需求」。这说明本项目的主要不确定性在<strong>质量达标路径</strong>上，而非需求侧——这是 AI 项目与传统项目最不一样的地方，也是排期必须给「数据-评测-调优」循环留 buffer 的实证（实际 buffer 消耗 21 天，占计划工期 14%）。</p>
+<div class="foot">本档案为模拟演练材料，用于方法论演示，不代表真实雇主交付物</div>
+</body></html>

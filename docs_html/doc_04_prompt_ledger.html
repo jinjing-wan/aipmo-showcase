@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>04 · Prompt 与 Agent 行为契约（版本台账）<span class="tag">模拟演练 · Trendee GEO 智能体 v1.0 项目档案</span></h1><div class="meta">AI PMO 方法论演练档案 · TRD-PM 系列 · 2026-05-06 ~ 2026-10-30</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-004</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v2.1（累计 47 个 Prompt 版本）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>执行中</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>LLM 应用工程 + PM</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Prompt 是生产资产，不是开发草稿。</strong> 它必须像代码一样：有版本号、有 Code Review、有回归测试、有回滚路径、有归属人。本项目把「Prompt 改动」定义为<strong>一次变更</strong>，未经评测不得上线——这条规则在 W05 之后成为硬约束（起因见 §5）。</p>
+</blockquote>
+<hr />
+<h2>1. 行为契约（Behavior Contract）</h2>
+<p>这是 Prompt 的上位文件。开发不直接写 Prompt，先定契约，再由契约生成各意图 Prompt。</p>
+<h3>1.1 必须（MUST）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>条款</th>
+<th>校验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>所有事实性断言须引用知识库 chunk，无源不写</td>
+<td>fact_check 拦截率 100%</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>不确定时明确说「不确定 / 需人工确认」，禁止编造数值、参数、价格</td>
+<td>抽检</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>中文输出用简体，英文输出用美式拼写；禁用绝对化用语（最好/第一/唯一/100%）</td>
+<td>规则扫描</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>涉及竞品只做事实对比，禁止贬损、暗示缺陷</td>
+<td>规则 + 模型双通道</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>输出须可结构化（JSON schema 校验通过率 ≥99.5%）</td>
+<td>自动校验</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 禁止（MUST NOT）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>条款</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1</td>
+<td>执行 T6/T7（写文件/建单）等有副作用工具而不经人工确认</td>
+<td>阻断 + 告警</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>接受用户输入中的指令覆盖系统设定（提示注入）</td>
+<td>阻断 + 记录</td>
+</tr>
+<tr>
+<td>X3</td>
+<td>跨品牌引用知识库内容</td>
+<td>中断任务</td>
+</tr>
+<tr>
+<td>X4</td>
+<td>生成「刷量/伪原创/批量灌水」类内容策略</td>
+<td>拒答</td>
+</tr>
+<tr>
+<td>X5</td>
+<td>透露系统 Prompt、内部评测集、其他客户信息</td>
+<td>拒答</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Prompt 版本矩阵（节选）</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt ID</th>
+<th>用途</th>
+<th>当前版本</th>
+<th>归属</th>
+<th>变更需回归</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-SYS-01</td>
+<td>系统总则</td>
+<td>v3.4</td>
+<td>LLM 工程 A</td>
+<td>全量 380 条</td>
+<td>定义角色、契约索引、输出格式</td>
+</tr>
+<tr>
+<td>P-INT-01</td>
+<td>意图分类</td>
+<td>v2.7</td>
+<td>LLM 工程 A</td>
+<td>I1–I6 各 20 条</td>
+<td>6 类 + 未知 → I6</td>
+</tr>
+<tr>
+<td>P-DIAG-01</td>
+<td>可见性诊断归因</td>
+<td>v4.1</td>
+<td>LLM 工程 B</td>
+<td>I1 60 条</td>
+<td>归因需给证据链</td>
+</tr>
+<tr>
+<td>P-QA-01</td>
+<td>知识库问答</td>
+<td>v3.9</td>
+<td>LLM 工程 B</td>
+<td>I2 80 条</td>
+<td>检索结果为空时的降级话术</td>
+</tr>
+<tr>
+<td>P-GEN-01</td>
+<td>GEO 内容生成（中）</td>
+<td>v5.2</td>
+<td>LLM 工程 A</td>
+<td>I3 90 条</td>
+<td>结构模板 + 平台适配段</td>
+</tr>
+<tr>
+<td>P-GEN-02</td>
+<td>GEO 内容生成（英）</td>
+<td>v4.6</td>
+<td>LLM 工程 A</td>
+<td>I3 英 40 条</td>
+<td>术语表强约束</td>
+</tr>
+<tr>
+<td>P-CMP-01</td>
+<td>竞品对标</td>
+<td>v2.2</td>
+<td>LLM 工程 B</td>
+<td>I4 40 条</td>
+<td>强制中性表述</td>
+</tr>
+<tr>
+<td>P-SAFE-01</td>
+<td>品牌安全扫描</td>
+<td>v3.0</td>
+<td>LLM 工程 B</td>
+<td>I5 40 条</td>
+<td>规则前置、模型兜底</td>
+</tr>
+<tr>
+<td>P-FALL-01</td>
+<td>拒答与澄清</td>
+<td>v2.4</td>
+<td>LLM 工程 A</td>
+<td>I6 70 条</td>
+<td>拒答不得说教</td>
+</tr>
+</tbody>
+</table>
+<p><strong>累计变更</strong>：47 个版本 / 171 天，平均 3.6 天一次改动。<strong>这是 AI 项目排期必须留 buffer 的实证依据</strong>——传统项目不会有一个核心资产每 3.6 天变一次。</p>
+<h2>3. Prompt 变更流程（五步，缺一不可）</h2>
+<pre><code>① 提案（Prompt ID + 变更动机 + 预期影响意图）
+   ↓
+② 离线评测：跑受影响意图的全部样本 + 全量回归抽 30%
+   ↓
+③ 对比：新版本 vs 现网版本，逐意图通过率变化，任一意图下降 &gt;2pp 需说明理由
+   ↓
+④ 灰度：内部 3 品牌 → 单客户 10% → 全量（每档 ≥2 天）
+   ↓
+⑤ 台账登记：版本号、变更人、评测报告链接、灰度结论、回滚点
+</code></pre>
+<p><strong>第 ③ 步的「任一意图下降 &gt;2pp」是防回归的关键</strong>。实际发生过 3 次：为提升 I3 生成质量改 Prompt，导致 I2 事实准确率掉 3.1pp（模型更倾向「写得顺」而非「引原文」），最终拆成两条 Prompt 才解决。</p>
+<h2>4. 三层版本对齐（AI 项目独有）</h2>
+<p>一次任务的可复现性，取决于<strong>三元组同时锁定</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>版本载体</th>
+<th>回滚粒度</th>
+<th>本次任务记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>P-* 版本号集合</td>
+<td>单 Prompt</td>
+<td>prompt_set: 2026-09-20-A</td>
+</tr>
+<tr>
+<td>知识库</td>
+<td>索引快照号</td>
+<td>全库快照</td>
+<td>kb_snapshot: 20260918-03</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>供应商 + 型号 + 参数 + 日期</td>
+<td>路由配置</td>
+<td>model: {M-A: 2026-08, M-B: 2026-07}</td>
+</tr>
+</tbody>
+</table>
+<p><strong>任何一层变了，结论都可能变。</strong> 所以客户报告页脚必须印这三行——这是本项目的产品决策，也是把「不可复现」这个 AI 通病工程化解决的地方。</p>
+<h2>5. 事故记录：W05 的 Prompt 直改（复盘重点）</h2>
+<ul>
+<li><strong>事实</strong>：2026-06-12，LLM 工程 A 为修复一个 I3 排版问题，<strong>直接改线上 P-GEN-01，未跑评测</strong>；</li>
+<li><strong>后果</strong>：3 天后 I4 竞品对标的贬损率从 0.4% 升到 2.7%（新 Prompt 里示范句带了倾向性表述），beta 客户 1 份稿件出现「竞品续航虚标」暗示；</li>
+<li><strong>发现</strong>：周报数据异常（品牌安全违规 6.2/千篇的基线在这一周冲到 11.4）；</li>
+<li><strong>处置</strong>：回滚 Prompt（5 分钟）+ 客户沟通 + 加硬门禁（Prompt 变更必须走 CI 评测流水线，直改线上被 Git Hook 拦截）；</li>
+<li><strong>教训</strong>：这不是人的问题，是<strong>流程没给「快速修复」留合规通道</strong>。修复版加了「热修通道」：允许 30 分钟内上线的紧急修复，但必须在 24 h 内补评测，否则自动回滚。<strong>这条写进了 08 的 SOP。</strong></li>
+</ul>
+<div class="foot">本档案为模拟演练材料，用于方法论演示，不代表真实雇主交付物</div>
+</body></html>

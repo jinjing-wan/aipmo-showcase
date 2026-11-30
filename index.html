@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendee GEO 智能体 v1.0 · AI PMO 方法论演练看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0f2a5c; --primary:#1d4ed8; --primary-soft:#eff6ff;
+  --ink:#1e293b; --sub:#64748b; --line:#e2e8f0; --bg:#f4f7fb;
+  --good:#059669; --bad:#dc2626; --warn:#d97706;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ===== 顶部声明条 ===== */
+.notice{background:#fffbeb;border-bottom:1px solid #fde68a;color:#92400e;font-size:12.5px;padding:7px 0;text-align:center}
+.notice strong{color:#78350f}
+
+/* ===== Hero ===== */
+.hero{background:linear-gradient(135deg,#0f2a5c 0%,#1d4ed8 78%,#2563eb 100%);color:#fff;padding:52px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:12px;padding:3px 14px;border-radius:99px;letter-spacing:1px;margin-bottom:16px}
+.hero h1{font-size:34px;line-height:1.3;margin-bottom:10px;font-weight:700}
+.hero p.desc{font-size:15.5px;color:rgba(255,255,255,.85);max-width:860px}
+.hero p.desc b{color:#fff}
+
+/* ===== KPI 卡片 ===== */
+.kpi-strip{margin-top:-64px;position:relative;z-index:5}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:#fff;border-radius:12px;padding:16px 14px;box-shadow:0 6px 18px rgba(15,42,92,.10);border-top:3px solid var(--primary)}
+.kpi .label{font-size:12px;color:var(--sub);margin-bottom:6px}
+.kpi .value{font-size:21px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi .delta{font-size:11.5px;margin-top:4px;color:var(--good);font-weight:600}
+.kpi .note{font-size:10.5px;color:var(--sub);margin-top:3px}
+
+/* ===== 区块通用 ===== */
+section{padding:56px 0 8px}
+.sec-head{margin-bottom:26px}
+.sec-head .no{font-size:12px;font-weight:700;color:var(--primary);letter-spacing:2px}
+.sec-head h2{font-size:24px;color:var(--navy);margin:4px 0 6px}
+.sec-head p{color:var(--sub);font-size:14px;max-width:860px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(15,42,92,.06);border:1px solid #eef2f7}
+
+/* ===== JD 映射 ===== */
+.jd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.jd-card{padding:20px;border-radius:12px;position:relative}
+.jd-card .pct{position:absolute;top:16px;right:18px;font-size:26px;font-weight:800;color:#dbeafe}
+.jd-card h3{font-size:16px;color:var(--navy);margin-bottom:4px}
+.jd-card .role{font-size:12px;color:var(--primary);font-weight:600;margin-bottom:10px}
+.jd-card ul{list-style:none}
+.jd-card li{font-size:13px;padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed #f1f5f9}
+.jd-card li:last-child{border:none}
+.jd-card li::before{content:"▸";position:absolute;left:2px;color:var(--primary)}
+.jd-card li b{color:var(--navy)}
+.jd-foot{margin-top:14px;background:var(--primary-soft);border:1px solid #bfdbfe;border-radius:10px;padding:12px 18px;font-size:13px;color:#1e40af}
+
+/* ===== 图表区 ===== */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-card{padding:20px 22px}
+.chart-card.full{grid-column:1/-1}
+.chart-card h3{font-size:16px;color:var(--navy);margin-bottom:2px}
+.chart-card .sub{font-size:12px;color:var(--sub);margin-bottom:12px}
+.chart-box{position:relative;height:300px}
+.callout{margin-top:14px;background:#fef2f2;border-left:4px solid var(--bad);padding:10px 14px;font-size:13px;border-radius:0 8px 8px 0;color:#7f1d1d}
+.callout b{color:#991b1b}
+
+/* ===== 档案墙 ===== */
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.arc-card{overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.arc-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,42,92,.14)}
+.arc-shot{height:190px;overflow:hidden;background:#f8fafc;border-bottom:1px solid var(--line)}
+.arc-shot img{width:100%;display:block;object-fit:cover;object-position:top}
+.arc-body{padding:14px 16px 16px}
+.arc-body .doc-no{font-size:11px;color:var(--primary);font-weight:700;letter-spacing:.5px}
+.arc-body h3{font-size:15px;color:var(--navy);margin:3px 0 6px}
+.arc-body p{font-size:12.5px;color:var(--sub);line-height:1.6}
+.arc-body .core{display:inline-block;margin-top:8px;background:#ecfdf5;color:#047857;font-size:11px;padding:1px 9px;border-radius:99px;border:1px solid #a7f3d0}
+
+/* ===== 方法论 ===== */
+.diff-table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 2px 10px rgba(15,42,92,.06);border-radius:12px;overflow:hidden}
+.diff-table th{background:var(--navy);color:#fff;font-size:13.5px;padding:11px 16px;text-align:left;font-weight:600}
+.diff-table td{border-bottom:1px solid var(--line);padding:10px 16px;font-size:13.5px;vertical-align:top}
+.diff-table tr:nth-child(even) td{background:#f8fafc}
+.diff-table td b{color:var(--primary)}
+.keep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.keep{padding:18px 20px}
+.keep .kn{display:inline-block;background:var(--primary);color:#fff;font-size:11px;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.keep h3{font-size:15.5px;color:var(--navy);margin-bottom:6px}
+.keep p{font-size:13px;color:var(--sub)}
+.keep p b{color:var(--ink)}
+
+/* ===== 页脚 ===== */
+footer{margin-top:60px;background:var(--navy);color:rgba(255,255,255,.82);padding:36px 0;font-size:13px}
+footer h4{color:#fff;font-size:14.5px;margin-bottom:10px}
+footer .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+footer li{margin:4px 0 4px 18px}
+footer .fine{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:11.5px;color:rgba(255,255,255,.55)}
+@media(max-width:900px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .jd-grid,.chart-grid,.archive-grid,.keep-grid{grid-template-columns:1fr}
+  footer .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="notice"><strong>案例属性：模拟演练</strong> —— 本项目为按「AI 项目管理经理」岗位场景构造的方法论演练，档案数字可被追问与证伪，不代表真实雇主交付物，不作为在职经历声明。</div>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">AI PMO 方法论演练 · TRD-PM 系列档案</span>
+    <h1>Trendee GEO 智能体 v1.0<br>一个 AI 智能体项目的完整 PMO 档案体系</h1>
+    <p class="desc">给 GEO（生成式引擎优化）平台装一颗「会干活的大脑」：<b>品牌知识库 → 多平台 AI 可见性诊断 → GEO 内容生成 → 品牌安全自检</b> 串成智能体流水线。
+      本演练把传统 PM 的文档体系改造成 AI 项目真正需要的交付物形态——<b>评测集是验收基准、Prompt/知识库/模型三件套版本化、回滚能力是上线前置条件</b>，并给出可被追问、可被证伪的数字。</p>
+  </div>
+</div>
+
+<!-- ============ KPI ============ -->
+<div class="wrap kpi-strip">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">单篇生成成本</div><div class="value">¥3.10 → ¥0.94</div><div class="delta">−70%</div><div class="note">模型路由 + 上下文裁剪</div></div>
+    <div class="kpi"><div class="label">事实错误率（双盲抽检）</div><div class="value">11.8% → 3.4%</div><div class="delta">阈值 ≤4% 达成</div><div class="note">n=1,240 · Kappa 0.78</div></div>
+    <div class="kpi"><div class="label">内容生产周期</div><div class="value">4.5h → 28min</div><div class="delta">目标 ≤40min 超额</div><div class="note">人工只做审核签发</div></div>
+    <div class="kpi"><div class="label">评测通过率（6 轮）</div><div class="value">68.4% → 94.2%</div><div class="delta">6 类意图全过阈值</div><div class="note">380 条断言级评测集</div></div>
+    <div class="kpi"><div class="label">预算执行</div><div class="value">节余 4.7%</div><div class="delta">¥152.8万 / ¥160.4万</div><div class="note">节余回流评测与迁移</div></div>
+    <div class="kpi"><div class="label">pilot 客户续签</div><div class="value">80%</div><div class="delta">目标 ≥60%</div><div class="note">n=5，样本局限已披露</div></div>
+  </div>
+</div>
+
+<!-- ============ JD 映射 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">01 / JD MAPPING</div>
+      <h2>对准岗位：AI 项目管理经理的三条职责，各有实证</h2>
+      <p>目标 JD 的职责拆解（AI PMO 系统搭建 60% / 项目集监督 30% / 赋能推广 10%），逐条对应本演练档案中的可查证据。</p>
+    </div>
+    <div class="jd-grid">
+      <div class="card jd-card"><span class="pct">60%</span>
+        <h3>AI 项目管理系统的架构与搭建</h3><div class="role">核心职责 · Agent / RAG / 工作流</div>
+        <ul>
+          <li><b>Agent 任务定义：</b>6 类意图 × 8 个工具 × 权限矩阵（02 档案）</li>
+          <li><b>RAG 知识库治理：</b>切片策略、数据血缘、隔离与时效（03 档案）</li>
+          <li><b>Prompt 行为契约：</b>版本台账 + 变更必附回归评测（04 档案）</li>
+          <li><b>风险自动识别：</b>成本即质量前哨，提前 3–5 天预警（07/08 档案）</li>
+        </ul>
+      </div>
+      <div class="card jd-card"><span class="pct">30%</span>
+        <h3>核心项目集管理与监督</h3><div class="role">AI 监工 · 健康度 · 人工介入</div>
+        <ul>
+          <li><b>健康度监控：</b>三级告警 + 在线评测 + 熔断回滚 SOP（08 档案）</li>
+          <li><b>质量门决策：</b>R4 未过门 → 主动推迟 GA 14 天（09 档案 CR-03）</li>
+          <li><b>风险登记册：</b>12 条风险 × 处置 × 责任人（06 档案）</li>
+          <li><b>过程留痕：</b>5 期周报 + 5 张变更单全记录（09 档案）</li>
+        </ul>
+      </div>
+      <div class="card jd-card"><span class="pct">10%</span>
+        <h3>AI 能力赋能与推广</h3><div class="role">方法论沉淀 · 标准 · 培训</div>
+        <ul>
+          <li><b>方法论沉淀：</b>AI 项目 PM 与传统 PM 的六个差异（11 档案）</li>
+          <li><b>团队规范：</b>五条硬规则写入规范（评测先行 / 归因先行）</li>
+          <li><b>可复用模板：</b>评测报告归因表 + 横切关注点清单</li>
+        </ul>
+      </div>
+    </div>
+    <div class="jd-foot">JD 硬要求「面试需展示过往搭建的 AI 工具或工作流截图」——本页 12 份档案截图 + 看板本身即为实证：档案体系用 AI 工作流（Markdown → 自动渲染 → 无头浏览器自动截图 → 自动部署）搭建，搭建过程即工作流实践。</div>
+  </div>
+</section>
+
+<!-- ============ 图表区 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">02 / EVIDENCE</div>
+      <h2>用数据说话：三轮关键证据</h2>
+      <p>所有数字均来自档案 05（评测）、07（成本）、11（复盘），指标定义、样本量、判定方式可在对应档案中逐条核对。</p>
+    </div>
+    <div class="chart-grid">
+      <div class="card chart-card full">
+        <h3>六轮评测：通过率爬坡与错误率压降</h3>
+        <div class="sub">R4 卡点 5.6% 未过 4.0% 门 → 主动推迟 GA 14 天，先归因后调优，R5 过门</div>
+        <div class="chart-box"><canvas id="chEval"></canvas></div>
+        <div class="callout"><b>R4 → R5 的 14 天：</b>18 条错误样本逐条归因——50% 是知识库召回缺口，28% 才是 Prompt。若按直觉调两周 Prompt，最多修掉 28%，永远过不了门。这是本项目最值钱的一次「不按直觉行动」。</div>
+      </div>
+      <div class="card chart-card">
+        <h3>单篇成本拆解：¥3.10 → ¥0.94</h3>
+        <div class="sub">降幅主要来自生成段 −74%：模型路由 −54% / 上下文裁剪 −12% / Prompt 缓存 −8%</div>
+        <div class="chart-box"><canvas id="chCost"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h3>R4 错误归因分布（18 条逐条看）</h3>
+        <div class="sub">「先归因、后调优」的量化依据：按根因分配工作量，而不是按直觉</div>
+        <div class="chart-box"><canvas id="chRca"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 档案墙 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">03 / ARCHIVE</div>
+      <h2>十二份档案：一套可被追问的 PMO 交付物</h2>
+      <p>从立项章程到复盘报告，覆盖 AI 智能体项目全生命周期。点击任意卡片查看完整档案原文。标注 ★ 的为面试重点阅读档案。</p>
+    </div>
+    <div class="archive-grid" id="archiveGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 方法论 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">04 / METHODOLOGY</div>
+      <h2>沉淀：AI 项目 PM 与传统 PM 的六个差异</h2>
+      <p>一句话总结——传统 PM 管的是「把确定的事做完」，AI 项目 PM 管的是「让不确定的事可被度量、可被回滚、可被交付」。</p>
+    </div>
+    <table class="diff-table">
+      <tr><th style="width:60px">#</th><th style="width:110px">维度</th><th>传统做法</th><th>AI 项目必须改成</th></tr>
+      <tr><td>1</td><td><b>需求</b></td><td>功能清单 + 用例</td><td>任务-意图-工具-判定四元组 + 拒答边界 + 横切面清单</td></tr>
+      <tr><td>2</td><td><b>进度</b></td><td>人天估算 + 关键路径</td><td>数据-评测-调优循环驱动，buffer 前置到每个质量门前</td></tr>
+      <tr><td>3</td><td><b>质量</b></td><td>用例通过率</td><td>分布指标 + 阈值 + 样本量 + 双盲抽检 + 归因表</td></tr>
+      <tr><td>4</td><td><b>变更</b></td><td>需求变更控制</td><td>Prompt / 知识库 / 模型任一变化都是变更，须回归评测</td></tr>
+      <tr><td>5</td><td><b>上线</b></td><td>发布 + 回滚脚本</td><td>三层版本回滚（Prompt/知识库/模型）+ 在线评测 + 熔断</td></tr>
+      <tr><td>6</td><td><b>成本</b></td><td>人力与采购</td><td>Token 单位经济 + 成本曲线即质量前哨</td></tr>
+    </table>
+    <div class="keep-grid">
+      <div class="card keep"><span class="kn">KEEP 1</span><h3>评测集先于开发 24 天</h3><p>每次改动有基准线，返工减少、验收无争议——<b>「争议变成讨论」</b>。评测投入实际占总人月 18%（建议 ≥15%）。</p></div>
+      <div class="card keep"><span class="kn">KEEP 2</span><h3>先归因，后调优</h3><p>R4 卡点停掉直觉调优，归因 2 天避免了 14 天无效调优（约 ¥8.2 万人力）。<b>质量不达标时，归因工作量 ≥ 调优工作量。</b></p></div>
+      <div class="card keep"><span class="kn">KEEP 3</span><h3>三层回滚是上线前置条件</h3><p>Prompt / 知识库 / 模型三层各演练一次（4 / 26 / 21 分钟），实战用上 4 次，<b>每次都保住一次客户交付</b>。未演练的回滚等于没有。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap grid">
+    <div>
+      <h4>这套档案与看板是怎么做出来的（工作流实证）</h4>
+      <ul>
+        <li>12 份 Markdown 档案 → Python（markdown 库）统一排版渲染为 HTML</li>
+        <li>无头浏览器（Chromium headless）自动逐份截图，零手工操作</li>
+        <li>Chart.js 数据看板 + GitHub Pages 自动部署，推送即发布</li>
+        <li>与既有 Docs-as-Code 实践同构：Sphinx + GitHub Actions 作品集（tw-portfolio）</li>
+      </ul>
+    </div>
+    <div>
+      <h4>诚实披露（档案中的局限，不许美化）</h4>
+      <ul>
+        <li>引用命中率 n=5 客户，统计效力不足，不作为产品效果承诺</li>
+        <li>评测集为内部构造，与真实分布存在偏差风险</li>
+        <li>一键分发被合规否决延后；GA 曾因质量门推迟 14 天</li>
+        <li>本项目为模拟演练，用于方法论演示与面试追问</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap fine">TRD-PM 系列档案 · 模拟周期 2026-05-06 ~ 2026-10-30（171 天）· 本页所有数字与结论可在 12 份档案原文中逐条核对</div>
+</footer>
+
+<script>
+/* ---------- 档案墙数据 ---------- */
+const ARCHIVE = [
+  {no:"TRD-PM-000", t:"README · 项目档案总览", d:"案例定位、核心结果看板、与 AI 项目 vs 传统项目的七个差异、面试阅读顺序", img:"assets/shots/shot_00_readme.png", href:"docs_html/doc_00_readme.html"},
+  {no:"TRD-PM-001", t:"项目章程", d:"目标、成功标准、干系人、预算 ¥160.4 万、里程碑与 WBS 一级", img:"assets/shots/shot_01_charter.png", href:"docs_html/doc_01_charter.html"},
+  {no:"TRD-PM-002", t:"Agent 任务定义与需求规格", d:"6 类意图、8 个工具、权限矩阵、非功能需求、验收口径与拒答边界", img:"assets/shots/shot_02_agent_spec.png", href:"docs_html/doc_02_agent_spec.html"},
+  {no:"TRD-PM-003", t:"RAG 知识库与数据治理规范", d:"切片策略、数据血缘、客户隔离、时效、embedding 版本迁移", img:"assets/shots/shot_03_rag_governance.png", href:"docs_html/doc_03_rag_governance.html"},
+  {no:"TRD-PM-004", t:"Prompt 与行为契约版本台账", d:"行为契约、Prompt 版本矩阵、变更-回归规则", img:"assets/shots/shot_04_prompt_ledger.png", href:"docs_html/doc_04_prompt_ledger.html"},
+  {no:"TRD-PM-005", t:"评测体系与评测报告", d:"380 条断言级评测集、六轮评测曲线、双盲抽检（Kappa 0.78）", img:"assets/shots/shot_05_evaluation.png", href:"docs_html/doc_05_evaluation.html", core:true},
+  {no:"TRD-PM-006", t:"风险登记册与 AI 合规清单", d:"12 条风险、GEO 合规红线、提示注入防护", img:"assets/shots/shot_06_risk_compliance.png", href:"docs_html/doc_06_risk_compliance.html"},
+  {no:"TRD-PM-007", t:"成本模型与单位经济", d:"单篇成本 ¥3.10 → ¥0.94 拆解、模型路由、成本即质量前哨", img:"assets/shots/shot_07_cost_model.png", href:"docs_html/doc_07_cost_model.html", core:true},
+  {no:"TRD-PM-008", t:"灰度发布与线上监控 SOP", d:"三级告警、在线评测、三层回滚开关、值班与升级路径", img:"assets/shots/shot_08_ga_sop.png", href:"docs_html/doc_08_ga_sop.html"},
+  {no:"TRD-PM-009", t:"周报与变更记录合集", d:"5 期周报摘录 + 5 张变更单（含 CR-03 那次 GA 推迟）", img:"assets/shots/shot_09_weekly_cr.png", href:"docs_html/doc_09_weekly_cr.html"},
+  {no:"TRD-PM-010", t:"验收与结项报告", d:"12 项验收对照、遗留问题、各方签署", img:"assets/shots/shot_10_acceptance.png", href:"docs_html/doc_10_acceptance.html"},
+  {no:"TRD-PM-011", t:"项目复盘报告", d:"目标达成对照、两条 5Why、六条量化教训、方法论沉淀", img:"assets/shots/shot_11_retrospective.png", href:"docs_html/doc_11_retrospective.html", core:true},
+];
+document.getElementById("archiveGrid").innerHTML = ARCHIVE.map(a => `
+  <a class="card arc-card" href="${a.href}" target="_blank">
+    <div class="arc-shot"><img src="${a.img}" alt="${a.t}"></div>
+    <div class="arc-body">
+      <span class="doc-no">${a.no}</span>
+      <h3>${a.t}</h3>
+      <p>${a.d}</p>
+      ${a.core ? '<span class="core">★ 面试重点</span>' : ''}
+    </div>
+  </a>`).join("");
+
+/* ---------- Chart.js 公共配置 ---------- */
+Chart.defaults.font.family = '"Microsoft YaHei","PingFang SC",sans-serif';
+Chart.defaults.color = "#64748b";
+const gridCfg = {color:"#eef2f7"};
+
+/* 1. 六轮评测曲线 */
+new Chart(chEval, {
+  data: {
+    labels: ["R1 · 07-03","R2 · 07-24","R3 · 08-14","R4 · 09-11","R5 · 09-25","R6 · 10-23"],
+    datasets: [
+      {type:"line", label:"整体通过率 %", data:[68.4,76.1,84.7,88.9,91.9,94.2],
+       borderColor:"#1d4ed8", backgroundColor:"rgba(29,78,216,.08)", fill:true,
+       yAxisID:"y", tension:.35, pointRadius:4, pointBackgroundColor:"#1d4ed8"},
+      {type:"line", label:"事实错误率 %", data:[17.9,13.4,6.2,5.6,3.9,3.4],
+       borderColor:"#dc2626", yAxisID:"y1", tension:.35, pointRadius:4,
+       pointBackgroundColor:"#dc2626", borderDash:[6,4]},
+      {type:"line", label:"错误率验收门 4.0%", data:[4,4,4,4,4,4],
+       borderColor:"#d97706", borderDash:[2,3], borderWidth:1.5, pointRadius:0, yAxisID:"y1"},
+    ]
+  },
+  options: {
+    interaction:{mode:"index", intersect:false},
+    scales:{
+      y:{min:60,max:100,grid:gridCfg,title:{display:true,text:"通过率 %"}},
+      y1:{min:0,max:20,position:"right",grid:{display:false},title:{display:true,text:"事实错误率 %"}},
+      x:{grid:{display:false}}
+    },
+    plugins:{
+      tooltip:{callbacks:{afterBody:ctx=>{
+        const m={"0":"首个可用版本","1":"检索改造见效","2":"Beta 可用","3":"未过门 → GA 推迟 14 天","4":"过门，灰度 10%","5":"v1.1 发布"};
+        return m[ctx[0].dataIndex]||"";
+      }}}
+    }
+  }
+});
+
+/* 2. 成本拆解（堆叠柱） */
+new Chart(chCost, {
+  type:"bar",
+  data:{
+    labels:["v1.0（07-03）","GA（09-25）","v1.1（10-23）"],
+    datasets:[
+      {label:"检索", data:[0.09,0.05,0.04], backgroundColor:"#93c5fd"},
+      {label:"生成（2 次调用）", data:[2.41,0.98,0.62], backgroundColor:"#1d4ed8"},
+      {label:"自检（事实+安全）", data:[0.52,0.26,0.21], backgroundColor:"#3b82f6"},
+      {label:"平台探针分摊", data:[0.08,0.07,0.07], backgroundColor:"#bfdbfe"},
+    ]
+  },
+  options:{
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:gridCfg,title:{display:true,text:"元 / 篇"}}},
+    plugins:{legend:{position:"bottom"},tooltip:{callbacks:{footer:its=>"合计 ¥"+its.map(i=>i.parsed.y).reduce((a,b)=>a+b,0).toFixed(2)}}}
+  }
+});
+
+/* 3. R4 归因（环形） */
+new Chart(chRca, {
+  type:"doughnut",
+  data:{
+    labels:["检索未召回（知识库缺口）50%","召回但模型未采用（Prompt）28%","源文档本身矛盾 17%","评测集标注错误 5%"],
+    datasets:[{data:[9,5,3,1], backgroundColor:["#1d4ed8","#3b82f6","#93c5fd","#dbeafe"], borderWidth:2, borderColor:"#fff"}]
+  },
+  options:{
+    cutout:"58%",
+    plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11.5}}}}
+  }
+});
+</script>
+</body>
+</html>

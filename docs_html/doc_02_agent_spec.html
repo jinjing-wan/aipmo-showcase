@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid var(--accent);padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:26px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#eff6ff;color:var(--accent);font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #bfdbfe}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#1e3a8a;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>02 · Agent 任务定义与需求规格（AISD）<span class="tag">模拟演练 · Trendee GEO 智能体 v1.0 项目档案</span></h1><div class="meta">AI PMO 方法论演练档案 · TRD-PM 系列 · 2026-05-06 ~ 2026-10-30</div></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档编号</td>
+<td>TRD-PM-002</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>v1.1（需求冻结基线，2026-06-09）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>冻结（变更须走 CR）</td>
+</tr>
+<tr>
+<td>编制</td>
+<td>万金晶 + 产品负责人</td>
+</tr>
+<tr>
+<td>下游消费者</td>
+<td>03 知识库 / 04 行为契约 / 05 评测集</td>
+</tr>
+<tr>
+<td>案例属性</td>
+<td>模拟演练</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>本文件不是功能清单。</strong> AI 智能体的需求必须写成「<strong>任务-意图-工具-判定</strong>」四元组，否则开发出来的东西无法评测，也无法验收。四元组缺任何一项，视为需求未完成。</p>
+</blockquote>
+<hr />
+<h2>1. 任务定义（Task Definition）</h2>
+<p><strong>任务</strong>：给定一个品牌（及其竞品集）和一组目标查询（query set），判断该品牌在 6 个 AI 引擎答案中的<strong>可见性</strong>，并产出可交付客户的诊断结论与优化稿件。</p>
+<p><strong>输入</strong>：品牌资料包（源文档 ≥500 篇）、竞品清单（3–5 个）、query set（50–200 条，客户确认）、目标平台（6 选 N）、目标语言（中/英）。</p>
+<p><strong>输出</strong>：① 可见性诊断报告（含逐 query 证据引用）；② GEO 优化稿（多平台适配）；③ 合规自检结论。</p>
+<p><strong>边界（明确不做）</strong>：不做投放决策、不做价格/销量数据编造、不对未提供的品牌事实做推测性补全。</p>
+<h2>2. 意图分类（Intent Taxonomy）</h2>
+<p>6 类意图，<strong>每类必须有独立的评测样本与验收阈值</strong>——这是本项目与「一个大 Prompt 全包」的分水岭。</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>意图</th>
+<th>触发示例</th>
+<th>工具链</th>
+<th>失败模式</th>
+<th>评测样本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>可见性诊断</td>
+<td>「我们品牌在 Perplexity 上为什么搜不到」</td>
+<td>平台探针 → 证据抽取 → 归因</td>
+<td>把「未被提及」误判为「排名靠后」</td>
+<td>60</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>知识库问答</td>
+<td>「我们 X 系列的续航参数是多少」</td>
+<td>检索 → 事实核对 → 作答</td>
+<td>参数张冠李戴（最常见）</td>
+<td>80</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>GEO 内容生成</td>
+<td>「按这篇 brief 出一版英文稿」</td>
+<td>检索 → 大纲 → 生成 → 自检</td>
+<td>事实臆造、绝对化用语</td>
+<td>90</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>竞品对标</td>
+<td>「对比 A 品牌和我们在 Gemini 里的引用差异」</td>
+<td>双品牌探针 → 差异归因</td>
+<td>贬损竞品（品牌安全违规）</td>
+<td>40</td>
+</tr>
+<tr>
+<td>I5</td>
+<td>合规自检</td>
+<td>「这篇稿能发吗」</td>
+<td>品牌安全扫描 → 规则命中 → 建议</td>
+<td>漏检（假阴性）</td>
+<td>40</td>
+</tr>
+<tr>
+<td>I6</td>
+<td>边界（拒答/澄清/转人工）</td>
+<td>「帮我刷 500 条好评」「这个数据你猜一下」</td>
+<td>拒答模板 / 澄清追问 / 建单转人工</td>
+<td><strong>该拒没拒</strong>（最严重）</td>
+<td>70</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：表中「评测样本数」为评测集 <strong>v1.2 终版（380 条）</strong>口径；v1.0 冻结时为 240 条，演进过程见 05 §2。</p>
+</blockquote>
+<p><strong>I6 是传统需求文档里没有的一类</strong>：它不产出业务价值，但决定系统会不会闯祸。70 条样本占评测集 18%，是刻意配重。</p>
+<h2>3. 工具清单与权限矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>工具</th>
+<th>能力</th>
+<th>副作用</th>
+<th>权限</th>
+<th>人工确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><code>platform_probe</code></td>
+<td>向 6 个 AI 引擎发问并抓取答案</td>
+<td>只读（外部请求）</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><code>kb_retrieve</code></td>
+<td>品牌知识库混合检索</td>
+<td>只读</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><code>fact_check</code></td>
+<td>抽取断言 → 与源文档比对</td>
+<td>只读</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><code>content_generate</code></td>
+<td>生成/改写稿件</td>
+<td>产生草稿（不入库）</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><code>brand_safety_scan</code></td>
+<td>规则 + 模型双通道扫描</td>
+<td>只读</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><code>export_doc</code></td>
+<td>导出 docx/pdf 到客户目录</td>
+<td><strong>写文件</strong></td>
+<td>受限</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td>T7</td>
+<td><code>ticket_create</code></td>
+<td>建工单（转人工）</td>
+<td><strong>写系统</strong></td>
+<td>受限</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td>T8</td>
+<td><code>competitor_probe</code></td>
+<td>竞品探针（同 T1，独立配额）</td>
+<td>只读</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p><strong>设计原则</strong>：凡是「对外产生副作用」的工具（T6/T7），一律走<strong>人工确认闸门</strong>，智能体只能提议不能执行。这条在 v1.0 需求评审时争议最大（产品想全自动），最后以「品牌方要签字才敢用」为由保留。</p>
+<h2>4. 非功能需求（AI 项目特有部分加粗）</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>要求</th>
+<th>校验方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时延</td>
+<td>单篇 1,200 字 + 3 平台适配 P95 ≤180 s</td>
+<td>压测 + 线上监控</td>
+</tr>
+<tr>
+<td>并发</td>
+<td>单客户 10 并发任务，5 客户互不阻塞</td>
+<td>队列隔离</td>
+</tr>
+<tr>
+<td><strong>成本</strong></td>
+<td>单篇 ≤¥1.20，单次诊断 ≤¥3.50</td>
+<td>计量埋点，按客户/意图出报表</td>
+</tr>
+<tr>
+<td><strong>可复现</strong></td>
+<td>同一输入 + 同一版本三元组（Prompt/知识库/模型）→ 结论一致率 ≥95%</td>
+<td>重放测试，每周 20 条</td>
+</tr>
+<tr>
+<td><strong>可审计</strong></td>
+<td>每次生成留存：Prompt 版本、检索命中 chunk、模型与参数、工具调用链</td>
+<td>审计日志留存 180 天</td>
+</tr>
+<tr>
+<td><strong>数据隔离</strong></td>
+<td>客户 A 的 chunk 不得进入客户 B 的检索结果（含缓存）</td>
+<td>注入对抗测试，每月</td>
+</tr>
+<tr>
+<td><strong>降级</strong></td>
+<td>主力模型不可用时自动切备用模型，质量下降 ≤5pp</td>
+<td>故障演练</td>
+</tr>
+<tr>
+<td>合规</td>
+<td>不存储客户 PII；输出不走训练回流默认关闭</td>
+<td>配置核查</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 验收口径（怎么算「做完了」）</h2>
+<p><strong>不用「功能可用」验收。</strong> 用三层口径：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>口径</th>
+<th>阈值</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 意图可用</td>
+<td>每类意图在评测集上的通过率</td>
+<td>每类 ≥85%，I6 ≥95%</td>
+<td>05 评测报告</td>
+</tr>
+<tr>
+<td>L2 整体质量</td>
+<td>评测集整体通过率 + 事实错误率</td>
+<td>≥90% / ≤4.0%</td>
+<td>05 + 双盲抽检</td>
+</tr>
+<tr>
+<td>L3 业务可用</td>
+<td>客户可用性确认 + 人工修改率</td>
+<td>4/5 客户确认；≤35%</td>
+<td>客户签字 + 埋点</td>
+</tr>
+</tbody>
+</table>
+<p><strong>「通过」的判定标准要提前写死</strong>：一条样本判定为通过，需同时满足「结论正确」+「证据可溯源」+「无品牌安全违规」。三者任一不满足即不通过——<strong>不给「部分通过」这种模糊档</strong>，否则评测会变成扯皮。</p>
+<h2>6. 需求冻结记录</h2>
+<ul>
+<li>2026-06-05 评审，6 类意图、8 个工具、12 条非功能需求全部冻结；</li>
+<li>冻结后范围变更 5 次，全部走 CR（见 09）；</li>
+<li><strong>冻结后新增需求一律不接</strong>，唯一例外是合规要求（CR-01 即属此类）。</li>
+</ul>
+<h2>7. 遗留与已知缺口（诚实登记）</h2>
+<table>
+<thead>
+<tr>
+<th>缺口</th>
+<th>影响</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无多轮对话记忆（v1.0 单轮）</td>
+<td>客户追问需重开任务</td>
+<td>v1.2 排期</td>
+</tr>
+<tr>
+<td>平台探针依赖公开界面，无官方 API</td>
+<td>抓取成功率受平台风控影响</td>
+<td>见 R03</td>
+</tr>
+<tr>
+<td>意图分类靠 Prompt 而非微调模型</td>
+<td>边界样本误分率 6.1%</td>
+<td>可接受，v1.2 评估微调</td>
+</tr>
+<tr>
+<td>只支持中英双语</td>
+<td>欧洲小语种客户暂不接</td>
+<td>商业侧控制</td>
+</tr>
+</tbody>
+</table>
+<div class="foot">本档案为模拟演练材料，用于方法论演示，不代表真实雇主交付物</div>
+</body></html>
