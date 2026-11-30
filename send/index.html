@@ -56,6 +56,9 @@ section{padding:52px 0 6px}
 .ui-cap{padding:12px 16px 15px;font-size:12.5px;color:var(--sub);line-height:1.6}
 .ui-cap b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
 .ui-grid + .report-grid{margin-top:16px}
+.pf-block{margin-top:16px;display:block;text-decoration:none;color:inherit}
+.pf-block img{width:100%;display:block;border-bottom:1px solid var(--line);background:#fff}
+.pf-block .pf-tall{height:620px;object-fit:cover;object-position:top}
 .sec-real .sec-head p{margin-bottom:0}
 .report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .arc-card{overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
@@ -134,7 +137,7 @@ footer .fine{margin-top:18px;padding-top:13px;border-top:1px solid rgba(255,255,
     <div class="sec-head">
       <div class="no">01 / REAL SYSTEM · 真实系统证据</div>
       <h2>Beacon：真实搭建运行的 AI PMO 助手</h2>
-      <p>功能对应 JD 60% 核心职责「AI 项目管理系统的架构与搭建」：自动生成跨项目周报（五节结构契约）、风险识别与预警、RAG 项目知识问答（拒答与引用溯源）、历史档案接入。下方为系统<b>真实运行界面</b>（本地服务实时渲染），其后是由自动化评测流水线生成、可复跑的测试报告。</p>
+      <p>功能对应 JD 60% 核心职责「AI 项目管理系统的架构与搭建」：自动生成跨项目周报（五节结构契约）、风险识别与预警、RAG 项目知识问答（拒答与引用溯源）、历史档案接入。下方依次为系统<b>真实运行界面</b>、<b>LLM 输出评测平台实况</b>（均为本地服务实时渲染截取），其后是由自动化评测流水线生成、可复跑的测试报告。</p>
     </div>
     <div class="ui-grid">
       <a class="card ui-card" href="../assets/real_ui_dashboard.png" target="_blank">
@@ -160,6 +163,14 @@ footer .fine{margin-top:18px;padding-top:13px;border-top:1px solid rgba(255,255,
         <div class="arc-body"><span class="doc-no" style="color:var(--green)">E5 · 2026-11-30</span><h3>RAG 消融与拒答 · 186 切片</h3><p>FTS / 向量 / RRF 混合 / +rerank 四组对照，30 条查询集，含规则与数据冲突的如实披露。</p></div>
       </a>
     </div>
+    <a class="card pf-block" href="../assets/real_ui_promptfoo.png" target="_blank">
+      <img class="pf-tall" src="../assets/real_ui_promptfoo.png" alt="promptfoo 评测平台实况：7 条用例逐条判定">
+      <div class="ui-cap"><b>LLM 输出评测平台实况 · promptfoo Web 界面</b><span>7 条用例逐条判定，85.71% passing（6/7）；三个裁判维度 qa_groundering 80% / weekly_causal_quality 100% / weekly_number_fidelity 100%，每条带 PASS/FAIL 徽章、裁判评分与延迟。评测不是自说自话——同一套用例可被任何人复跑复核。</span></div>
+    </a>
+    <a class="card pf-block" href="../assets/pf_fail_detail.png" target="_blank">
+      <img src="../assets/pf_fail_detail.png" alt="FAIL 用例特写：裁判理由原文">
+      <div class="ui-cap"><b>唯一 FAIL 用例特写 · 裁判理由原文</b><span>「事故根因」问答被判失败：模型引用的归因口径与知识库 P1·REV-006 片段冲突，qa_groundering 0.60 未过 0.7 阈值——「让缺陷无处可藏」不是口号，是这张截图里写着的结论。</span></div>
+    </a>
     <div class="callout"><b>为什么测试纪律是 AI PM 的核心能力：</b>LLM 输出评测是 6/7 而不是 7/7——「事故根因」问答暴露了知识库内两个归因口径冲突的真实缺陷，已被评测定位、修复路径明确。评测的价值不是全绿，是<b>让缺陷无处可藏</b>。</div>
   </div>
 </section>
