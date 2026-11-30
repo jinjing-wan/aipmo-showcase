@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid #059669;padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:24px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#ecfdf5;color:#047857;font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #a7f3d0}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#065f46;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>Beacon E9 · 生成类界面评测<span class="tag">真实系统测试报告 · Beacon AI PM 助手</span></h1><div class="meta">自动化评测断言 · 生成于本地评测流水线 · 2026-11-30</div></div>
+<ul>
+<li>时间：2026-11-30 13:19:28</li>
+<li>契约版本：e9-v2（docs/beacon/10_周报问答与模型切换_B3.md）</li>
+<li>LLM 模式：mock（自动断言不跑真实模型）</li>
+<li>耗时：13.4s</li>
+</ul>
+<h2>结论</h2>
+<p><strong>54/54 通过</strong>。全部达标。</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>名称</th>
+<th>通过</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E9-a</td>
+<td>结构契约</td>
+<td>22/22</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>E9-b</td>
+<td>三件套盖章</td>
+<td>7/7</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>E9-c</td>
+<td>数字真实性</td>
+<td>5/5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>E9-d</td>
+<td>禁用表述</td>
+<td>4/4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>E9-e</td>
+<td>三级降级</td>
+<td>6/6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>E9-f</td>
+<td>问答拒答引用</td>
+<td>6/6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>时延体积</td>
+<td>附加</td>
+<td>4/4</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2>失败清单</h2>
+<p>无。</p>
+<h2>已知局限</h2>
+<ul>
+<li>自动断言不跑真实模型：model 态由 <code>BEACON_LLM_MODE=mock</code> 提供固定输出。
+  真实模型的表达质量只由人工抽验（M8/M10）判断，不进自动分。</li>
+<li>数字真实性只判「有没有出处」，不判「用得对不对」——引用反了仍是人工的事。</li>
+<li>无浏览器环境：JS 展开/提交后的状态不覆盖。</li>
+</ul>
+<div class="foot">真实系统测试证据 · 已脱敏（人名→（本人））· 与上方模拟演练档案分列，请勿混同</div>
+</body></html>

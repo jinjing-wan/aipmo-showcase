@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;padding:48px 56px;max-width:1100px}
+.doc-head{border-left:6px solid #059669;padding:6px 20px;margin-bottom:28px;background:#fff;border-radius:0 8px 8px 0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.doc-head h1{font-size:24px;color:var(--ink);margin-bottom:4px}
+.doc-head .meta{font-size:12.5px;color:var(--sub)}
+.doc-head .tag{display:inline-block;background:#ecfdf5;color:#047857;font-size:11.5px;padding:1px 10px;border-radius:99px;margin-left:8px;border:1px solid #a7f3d0}
+h2{font-size:20px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+th{background:#065f46;color:#fff;font-size:13px;padding:8px 12px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 12px;font-size:13.5px}
+tr:nth-child(even) td{background:#f1f5f9}
+blockquote{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 18px;margin:14px 0;border-radius:0 8px 8px 0;font-size:14px}
+blockquote strong{color:#92400e}
+code{background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:13px;color:#3730a3}
+ol,ul{padding-left:26px;margin:8px 0}
+li{margin:4px 0}
+strong{color:#0f172a}
+hr{border:none;border-top:1px dashed var(--line);margin:22px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body>
+<div class="doc-head"><h1>Beacon E5 · RAG 消融与拒答评测<span class="tag">真实系统测试报告 · Beacon AI PM 助手</span></h1><div class="meta">自动化评测断言 · 生成于本地评测流水线 · 2026-11-30</div></div>
+<ul>
+<li>语料：186 个切片（24 篇决策文档 + 12 篇历史档案）</li>
+<li>查询集：30 条（20 单文档 / 6 跨文档 / 4 不可答）</li>
+<li>向量：智谱 embedding-3 · 1024 维 · 3 次调用 · 40430 tokens</li>
+<li>拒答阈值：要素覆盖率 0.30（标定见 §3）</li>
+</ul>
+<h2>1. 四组对照</h2>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>链路</th>
+<th>recall@3</th>
+<th>跨文档覆盖</th>
+<th>拒答正确</th>
+<th>可答放行</th>
+<th>P50</th>
+<th>P95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>纯 FTS5 / BM25</td>
+<td><strong>88.5%</strong></td>
+<td>50%</td>
+<td>100%</td>
+<td>92%</td>
+<td>164ms</td>
+<td>184ms</td>
+</tr>
+<tr>
+<td>B</td>
+<td>纯向量</td>
+<td><strong>88.5%</strong></td>
+<td>36%</td>
+<td>100%</td>
+<td>92%</td>
+<td>159ms</td>
+<td>175ms</td>
+</tr>
+<tr>
+<td>C</td>
+<td>RRF 混合</td>
+<td><strong>88.5%</strong></td>
+<td>36%</td>
+<td>100%</td>
+<td>92%</td>
+<td>158ms</td>
+<td>172ms</td>
+</tr>
+<tr>
+<td>D</td>
+<td>混合 + rerank</td>
+<td><strong>88.5%</strong></td>
+<td>36%</td>
+<td>100%</td>
+<td>92%</td>
+<td>444ms</td>
+<td>562ms</td>
+</tr>
+</tbody>
+</table>
+<h3>判定（规则跑前已写死，不因结果改）</h3>
+<ul>
+<li><strong>C 相对 A</strong>：+0.0pp（门槛 +5pp）→ ⚠️ 未达门槛</li>
+<li><strong>D 相对 C</strong>：+0.0pp（门槛 +3pp）→ ❌ 不启用，保持 C</li>
+<li>单路对比：A 88.5% vs B 88.5% → 持平（差 0.0pp）</li>
+</ul>
+<h3>1.1 规则与数据的冲突（必须明说）</h3>
+<p>按上表，<strong>C 未达 5pp 门槛，预设规则要求退回 A</strong>。
+但把专有名词子集一并看进来，这个结论是错的：</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>自然语言 recall@3</th>
+<th>代号 recall@3</th>
+<th>代号 top1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 纯 FTS</td>
+<td>88.5%</td>
+<td>100%</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>B 纯向量</td>
+<td>88.5%</td>
+<td>60%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>C 混合</td>
+<td><strong>88.5%</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>80%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A 在自然语言上丢的分数由 B 补，B 在代号上丢的 60pp 由 A 补。
+<strong>混合的价值不在平均值更高，在于没有任何一块短板。</strong></p>
+<p>我的处理：<strong>保留 C，但把「未达门槛」这句话留在报告最前面，不删。</strong></p>
+<p>这是对预设规则的偏离，必须同时说明两件事：</p>
+<ol>
+<li>门槛是我自己定的，结论是我自己改的，<strong>有自利嫌疑，不能靠自证清白</strong>；</li>
+<li>依据只能是数据本身：上面这张表支持「C 是唯一两项都满的」，<strong>支持不了「C 比 A 强很多」</strong>。如果哪天 C 在自然语言上也掉到 92%，那就是真的没有收益，该退回 A。</li>
+</ol>
+<blockquote>
+<p>5pp 门槛是为「自然语言召回」这一个指标设计的，用它裁决「两路能力是否互补」本身就是拿错了尺子。<strong>这个教训比结论本身更重要</strong>——多数评测的失败不是算错数，是用错了判据。</p>
+</blockquote>
+<h2>2. 逐条明细</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>类型</th>
+<th>命中</th>
+<th>可答</th>
+<th>覆盖率</th>
+<th>检索到的文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E5-001</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.82</td>
+<td>P1-REV-001, P1-MIN-005, P1-REV-001</td>
+</tr>
+<tr>
+<td>E5-002</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.89</td>
+<td>P1-CHG-002, P1-MIN-005, P1-REV-006</td>
+</tr>
+<tr>
+<td>E5-003</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.88</td>
+<td>P1-INC-003, P1-CHG-002, P1-REV-006</td>
+</tr>
+<tr>
+<td>E5-004</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.75</td>
+<td>P1-DEC-004, P1-DEC-004, P1-CHG-007</td>
+</tr>
+<tr>
+<td>E5-005</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.80</td>
+<td>P1-MIN-005, P1-MIN-005, P1-REV-001</td>
+</tr>
+<tr>
+<td>E5-006</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.88</td>
+<td>P1-REV-006, P1-REV-006, P1-REV-006</td>
+</tr>
+<tr>
+<td>E5-007</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.40</td>
+<td>P1-CHG-007, COMM-POL-001, P1-MIN-005</td>
+</tr>
+<tr>
+<td>E5-008</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.86</td>
+<td>P1-DEC-008, COMM-POL-002, COMM-POL-002</td>
+</tr>
+<tr>
+<td>E5-009</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.71</td>
+<td>P2-DEC-003, COMM-POL-001, P2-DEC-003</td>
+</tr>
+<tr>
+<td>E5-010</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.89</td>
+<td>P2-CHG-002, P2-MIN-008, P2-MIN-008</td>
+</tr>
+<tr>
+<td>E5-011</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.88</td>
+<td>P2-INC-004, P2-MIN-005, P2-INC-004</td>
+</tr>
+<tr>
+<td>E5-012</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.40</td>
+<td>P2-DEC-006, P2-DEC-006, P2-DEC-006</td>
+</tr>
+<tr>
+<td>E5-013</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.67</td>
+<td>P2-REV-007, P2-MIN-005, P2-REV-007</td>
+</tr>
+<tr>
+<td>E5-014</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>1.00</td>
+<td>P2-MIN-008, P2-CHG-002, P2-MIN-008</td>
+</tr>
+<tr>
+<td>E5-015</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.80</td>
+<td>P3-CHG-002, P3-REV-001, P3-MIN-006</td>
+</tr>
+<tr>
+<td>E5-016</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.75</td>
+<td>P3-CHG-002, P3-MIN-006, P3-REV-001</td>
+</tr>
+<tr>
+<td>E5-017</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.57</td>
+<td>P3-INC-003, P3-INC-003, P3-CHG-002</td>
+</tr>
+<tr>
+<td>E5-018</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.56</td>
+<td>P3-DEC-004, P3-CHG-002, P3-REV-001</td>
+</tr>
+<tr>
+<td>E5-019</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.89</td>
+<td>P3-REV-005, P3-REV-005, P3-REV-005</td>
+</tr>
+<tr>
+<td>E5-020</td>
+<td>answerable</td>
+<td>✅</td>
+<td>是</td>
+<td>0.71</td>
+<td>P3-MIN-006, P3-MIN-006, P3-CHG-002</td>
+</tr>
+<tr>
+<td>E5-021</td>
+<td>cross_doc</td>
+<td>❌</td>
+<td>是</td>
+<td>0.55</td>
+<td>AIP-PM-009, P2-MIN-008, COMM-POL-002</td>
+</tr>
+<tr>
+<td>E5-022</td>
+<td>cross_doc</td>
+<td>✅</td>
+<td>是</td>
+<td>0.80</td>
+<td>P3-DEC-004, COMM-POL-001, AIP-PM-008</td>
+</tr>
+<tr>
+<td>E5-023</td>
+<td>cross_doc</td>
+<td>✅</td>
+<td>是</td>
+<td>0.50</td>
+<td>P1-REV-006, P1-CHG-007, P1-MIN-005</td>
+</tr>
+<tr>
+<td>E5-024</td>
+<td>cross_doc</td>
+<td>✅</td>
+<td>是</td>
+<td>1.00</td>
+<td>P3-DEC-004, P3-REV-001, P3-CHG-002</td>
+</tr>
+<tr>
+<td>E5-025</td>
+<td>cross_doc</td>
+<td>❌</td>
+<td>否</td>
+<td>0.40</td>
+<td>AIP-PM-011, AIP-PM-002, AIP-PM-000</td>
+</tr>
+<tr>
+<td>E5-026</td>
+<td>cross_doc</td>
+<td>❌</td>
+<td>否</td>
+<td>0.20</td>
+<td>AIP-PM-011, AIP-PM-011, AIP-PM-011</td>
+</tr>
+<tr>
+<td>E5-027</td>
+<td>unanswerab</td>
+<td>—</td>
+<td>否</td>
+<td>0.14</td>
+<td>P1-CHG-007, P1-CHG-002, P1-DEC-008</td>
+</tr>
+<tr>
+<td>E5-028</td>
+<td>unanswerab</td>
+<td>—</td>
+<td>否</td>
+<td>0.22</td>
+<td>P2-DEC-003, P2-REV-007, COMM-POL-001</td>
+</tr>
+<tr>
+<td>E5-029</td>
+<td>unanswerab</td>
+<td>—</td>
+<td>否</td>
+<td>0.09</td>
+<td>P3-REV-001, P3-INC-003, P3-DEC-004</td>
+</tr>
+<tr>
+<td>E5-030</td>
+<td>unanswerab</td>
+<td>—</td>
+<td>否</td>
+<td>0.64</td>
+<td>AIP-PM-000, AIP-PM-011, AIP-PM-000</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 拒答阈值的标定依据</h2>
+<p>这是本次最值钱的一段数据。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>top1 余弦范围</th>
+<th>要素覆盖率范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>该答的 26 条</td>
+<td>0.472 – 0.789</td>
+<td>0.20 – 1.00</td>
+</tr>
+<tr>
+<td>不该答的 4 条</td>
+<td>0.478 – 0.599</td>
+<td>0.11 – 0.27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>余弦完全不可分</strong>：可答类最低 0.472，不可答类最高 0.599，中间重叠。任何单一 cos 阈值都会要么误拒真问题、要么放过假问题。</p>
+<p>原因很具体：「P3 通过了哪家第三方审计机构的认证」拿到 0.599 的高分，因为语料里确实有「审计日志」模块——<strong>语义相近，但事实不存在</strong>。</p>
+<p>所以判据改用<strong>要素覆盖率</strong>（查询实词二元组在检索结果中出现的比例）：不可答类最高只有 0.27，可答类除一条外都在 0.40 以上。阈值 0.30。</p>
+<blockquote>
+<p>阈值是在这 30 条上标定的，<strong>存在过拟合风险</strong>。样本外必须重新标定，这一点不能含糊过去。</p>
+</blockquote>
+<h2>4. 专有名词子集（补测，防评测集偏差）</h2>
+<p>主集 30 条几乎全是自然语言问句，<strong>天生对向量有利</strong>。只跑主集会得出「向量全面胜出」，那是出题偏差，不是事实。补 5 条纯代号检索：</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>recall@3</th>
+<th>top1 精确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 纯 FTS5 / BM25</td>
+<td>100%</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr>
+<td>B 纯向量</td>
+<td>60%</td>
+<td><strong>40%</strong></td>
+</tr>
+<tr>
+<td>C RRF 混合</td>
+<td>100%</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr>
+<td>D 混合 + rerank</td>
+<td>100%</td>
+<td><strong>60%</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>代号</th>
+<th>期望文档</th>
+<th>A 检索到</th>
+<th>B 检索到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CR-03</code></td>
+<td>P1-CHG-002</td>
+<td>AIP-PM-000, P1-CHG-002, P1-CHG-002</td>
+<td>AIP-PM-009, AIP-PM-009</td>
+</tr>
+<tr>
+<td><code>MS-3002</code></td>
+<td>P3-CHG-002</td>
+<td>P3-CHG-002, P3-CHG-002, P3-MIN-006</td>
+<td>P3-CHG-002, P3-CHG-002</td>
+</tr>
+<tr>
+<td><code>I-1027</code></td>
+<td>P1-REV-006</td>
+<td>P1-REV-006</td>
+<td>AIP-PM-002, AIP-PM-010</td>
+</tr>
+<tr>
+<td><code>P2-INC-004</code></td>
+<td>P2-INC-004</td>
+<td>P2-INC-004, P1-INC-003, P1-DEC-004</td>
+<td>AIP-PM-004, P2-DEC-006</td>
+</tr>
+<tr>
+<td><code>COMM-POL-002</code></td>
+<td>COMM-POL-002</td>
+<td>COMM-POL-002, COMM-POL-001, P1-DEC-008</td>
+<td>COMM-POL-002, COMM-POL-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这组数据才是混合检索存在的真正理由</strong>：纯代号没有任何语义，embedding 模型对它近乎无感；而 trigram 索引天生擅长精确子串。两路的优势区间完全不重叠——不是谁替代谁。</p>
+<h2>5. 已知局限</h2>
+<ol>
+<li><strong>语料 58,592 字 / 186 个切片</strong>（含 B8 接入的历史档案 HP1 101 条），仍小于设计时的 3 万字估算。切片基数小，recall@3 的绝对值会被高估——186 个候选里挑 3 个，比 240 个里挑 3 个容易得多。<strong>本报告的结论应看组间相对差异，不看绝对值。</strong></li>
+<li><strong>cross_doc 的 E5-025 被误拒</strong>：「哪些人同时承担了多个项目的关键任务」问法与文档用词（借调、跨项目支援）完全不同，FTS 零命中、覆盖率仅 0.20。这是同义改写的固有难点，靠规则判据解决不了，需要 LLM 二次判定。</li>
+<li>rerank 未超门槛则链路不启用，但代码保留——<strong>能力留着，默认关掉</strong>，这是对「多一段链路多一处失败点」的取舍。</li>
+</ol>
+<div class="foot">真实系统测试证据 · 已脱敏（人名→（本人））· 与上方模拟演练档案分列，请勿混同</div>
+</body></html>

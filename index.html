@@ -108,7 +108,7 @@ footer .fine{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,
 </head>
 <body>
 
-<div class="notice"><strong>案例属性：模拟演练</strong> —— 本项目为按「AI 项目管理经理」岗位场景构造的方法论演练，档案数字可被追问与证伪，不代表真实雇主交付物，不作为在职经历声明。</div>
+<div class="notice"><strong>案例属性说明</strong> —— 01–03 区（Trendee GEO 智能体档案）为按「AI 项目管理经理」岗位场景构造的<strong>模拟演练</strong>，数字可被追问与证伪，不代表真实雇主交付物；04 区为<strong>真实搭建系统的测试证据</strong>，与演练部分分列，请勿混同。</div>
 
 <!-- ============ HERO ============ -->
 <div class="hero">
@@ -213,11 +213,55 @@ footer .fine{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,
   </div>
 </section>
 
+<!-- ============ 真实系统实证 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no" style="color:#059669">04 / REAL SYSTEM · 真实系统实证</div>
+      <h2>不止演一遍：真实搭建的 AI PMO 助手及其测试纪律</h2>
+      <p>Beacon——一个真实运行中的 AI PMO 助手（自动生成周报、风险识别、RAG 项目知识问答、历史档案接入）。它对应目标 JD 占比 60% 的核心职责「AI 项目管理系统的架构与搭建」，下方是它的自动化测试证据，全部由评测流水线生成、可复跑。</p>
+    </div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi" style="border-top-color:#059669"><div class="label">自动化断言（7 套件）</div><div class="value">207 / 207</div><div class="delta" style="color:#059669">全量通过</div><div class="note">结构 · 界面 · 生成 · 问答 · 敏感词</div></div>
+      <div class="kpi" style="border-top-color:#059669"><div class="label">变异测试（防假绿）</div><div class="value">32 / 32</div><div class="delta" style="color:#059669">全部抓到</div><div class="note">人为植入缺陷必被断言捕获</div></div>
+      <div class="kpi" style="border-top-color:#059669"><div class="label">LLM 输出评测（promptfoo）</div><div class="value">6 / 7</div><div class="delta" style="color:#d97706">1 条已定位待修</div><div class="note">双模型裁判 · rubric 评分</div></div>
+      <div class="kpi" style="border-top-color:#059669"><div class="label">RAG 检索与拒答</div><div class="value">88.5%</div><div class="delta" style="color:#059669">recall@3 · 拒答 100%</div><div class="note">消融对照 4 组 · 拒答阈值标定</div></div>
+    </div>
+    <div class="archive-grid" style="margin-top:14px">
+      <a class="card arc-card" href="docs_html/real_e8_ui.html" target="_blank">
+        <div class="arc-shot"><img src="assets/shots/shot_real_e8_ui.png" alt="E8 界面一致性评测"></div>
+        <div class="arc-body">
+          <span class="doc-no" style="color:#059669">E8 · 2026-11-30</span>
+          <h3>界面一致性与可访问性评测 · 67/67</h3>
+          <p>视觉规约 / 结构契约 / 数据一致性 / 四态完备 / 对比度 / 时延体积 / 推翻链路端到端，七个分组全过。</p>
+        </div>
+      </a>
+      <a class="card arc-card" href="docs_html/real_e9_gen.html" target="_blank">
+        <div class="arc-shot"><img src="assets/shots/shot_real_e9_gen.png" alt="E9 生成类界面评测"></div>
+        <div class="arc-body">
+          <span class="doc-no" style="color:#059669">E9 · 2026-11-30</span>
+          <h3>生成类界面评测 · 54/54</h3>
+          <p>周报结构契约、三件套盖章、数字真实性（有出处）、禁用表述、三级降级、问答拒答与引用、时延体积。</p>
+        </div>
+      </a>
+      <a class="card arc-card" href="docs_html/real_e5_rag.html" target="_blank">
+        <div class="arc-shot"><img src="assets/shots/shot_real_e5_rag.png" alt="E5 RAG 消融评测"></div>
+        <div class="arc-body">
+          <span class="doc-no" style="color:#059669">E5 · 2026-11-30</span>
+          <h3>RAG 消融与拒答评测 · 186 切片</h3>
+          <p>四组链路对照（FTS / 向量 / RRF 混合 / +rerank），30 条查询集，含规则与数据冲突的如实披露。</p>
+        </div>
+      </a>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>为什么测试纪律是 AI PMO 的核心能力：</b>LLM 输出 6/7 而不是 7/7——「事故根因」问答暴露了知识库内两个归因口径冲突的真实缺陷，已被评测定位、修复路径明确。评测的价值不是全绿，是<strong>让缺陷无处可藏</strong>。</div>
+  </div>
+</section>
+
 <!-- ============ 方法论 ============ -->
 <section>
   <div class="wrap">
     <div class="sec-head">
-      <div class="no">04 / METHODOLOGY</div>
+      <div class="no">05 / METHODOLOGY</div>
       <h2>沉淀：AI 项目 PM 与传统 PM 的六个差异</h2>
       <p>一句话总结——传统 PM 管的是「把确定的事做完」，AI 项目 PM 管的是「让不确定的事可被度量、可被回滚、可被交付」。</p>
     </div>
@@ -260,7 +304,7 @@ footer .fine{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,
       </ul>
     </div>
   </div>
-  <div class="wrap fine">TRD-PM 系列档案 · 模拟周期 2026-05-06 ~ 2026-10-30（171 天）· 本页所有数字与结论可在 12 份档案原文中逐条核对</div>
+  <div class="wrap fine">TRD-PM 系列演练档案 · 模拟周期 2026-05-06 ~ 2026-10-30（171 天）· 01–03 区数字可在 12 份演练档案原文核对，04 区数字可在 3 份真实测试报告原文核对</div>
 </footer>
 
 <script>
