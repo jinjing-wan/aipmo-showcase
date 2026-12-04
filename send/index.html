@@ -140,35 +140,35 @@ footer .fine{margin-top:18px;padding-top:13px;border-top:1px solid rgba(255,255,
       <p>功能对应 JD 60% 核心职责「AI 项目管理系统的架构与搭建」：自动生成跨项目周报（五节结构契约）、风险识别与预警、RAG 项目知识问答（拒答与引用溯源）、历史档案接入。下方依次为系统<b>真实运行界面</b>、<b>LLM 输出评测平台实况</b>（均为本地服务实时渲染截取），其后是由自动化评测流水线生成、可复跑的测试报告。</p>
     </div>
     <div class="ui-grid">
-      <a class="card ui-card" href="../assets/real_ui_dashboard.png" target="_blank">
-        <img src="../assets/real_ui_dashboard.png" alt="项目驾驶舱：风险识别与判决">
+      <a class="card ui-card" href="../assets/real_ui_dashboard.webp" target="_blank">
+        <img src="../assets/real_ui_dashboard.webp" alt="项目驾驶舱：风险识别与判决">
         <div class="ui-cap"><b>项目驾驶舱 · 自动风险识别与预警</b><span>判定句直给结论（「该日期不可信」）；风险 5 项逐条挂证据与推送；负载超配 110% 组合层可见；AI 产出质量（幻觉/badcase）直接上屏 —— 对应 JD「自动识别项目风险并推送」</span></div>
       </a>
-      <a class="card ui-card" href="../assets/real_ui_weekly.png" target="_blank">
-        <img src="../assets/real_ui_weekly.png" alt="自动生成周报：五节结构与证据引用">
+      <a class="card ui-card" href="../assets/real_ui_weekly.webp" target="_blank">
+        <img src="../assets/real_ui_weekly.webp" alt="自动生成周报：五节结构与证据引用">
         <div class="ui-cap"><b>自动生成周报 · 五节结构契约 + 证据引用</b><span>概览/状态/风险归因/计划/决策五节，每节可跳证据原文并追问；顶部横幅为真实拦截案例：数字校验未过自动打回重生成 —— 对应 JD「自动生成跨项目周报」</span></div>
       </a>
     </div>
     <div class="report-grid">
       <a class="card arc-card" href="../docs_html/real_e8_ui.html" target="_blank">
-        <div class="arc-shot"><img src="../assets/shots/shot_real_e8_ui.png" alt="E8 界面一致性评测"></div>
+        <div class="arc-shot"><img loading="lazy" decoding="async" src="../assets/shots/shot_real_e8_ui.webp" alt="E8 界面一致性评测"></div>
         <div class="arc-body"><span class="doc-no" style="color:var(--green)">E8 · 2026-11-30</span><h3>界面一致性与可访问性 · 67/67</h3><p>视觉规约 / 结构契约 / 数据一致性 / 四态完备 / 对比度 / 推翻链路端到端，七组全过。</p></div>
       </a>
       <a class="card arc-card" href="../docs_html/real_e9_gen.html" target="_blank">
-        <div class="arc-shot"><img src="../assets/shots/shot_real_e9_gen.png" alt="E9 生成类界面评测"></div>
+        <div class="arc-shot"><img loading="lazy" decoding="async" src="../assets/shots/shot_real_e9_gen.webp" alt="E9 生成类界面评测"></div>
         <div class="arc-body"><span class="doc-no" style="color:var(--green)">E9 · 2026-11-30</span><h3>生成类界面（周报/问答）· 54/54</h3><p>周报五节结构契约、数字真实性（有出处）、禁用表述、三级降级、拒答与引用、时延体积。</p></div>
       </a>
       <a class="card arc-card" href="../docs_html/real_e5_rag.html" target="_blank">
-        <div class="arc-shot"><img src="../assets/shots/shot_real_e5_rag.png" alt="E5 RAG 消融评测"></div>
+        <div class="arc-shot"><img loading="lazy" decoding="async" src="../assets/shots/shot_real_e5_rag.webp" alt="E5 RAG 消融评测"></div>
         <div class="arc-body"><span class="doc-no" style="color:var(--green)">E5 · 2026-11-30</span><h3>RAG 消融与拒答 · 186 切片</h3><p>FTS / 向量 / RRF 混合 / +rerank 四组对照，30 条查询集，含规则与数据冲突的如实披露。</p></div>
       </a>
     </div>
-    <a class="card pf-block" href="../assets/real_ui_promptfoo.png" target="_blank">
-      <img class="pf-tall" src="../assets/real_ui_promptfoo.png" alt="promptfoo 评测平台实况：7 条用例逐条判定">
+    <a class="card pf-block" href="../assets/real_ui_promptfoo.webp" target="_blank">
+      <img class="pf-tall" loading="lazy" decoding="async" src="../assets/real_ui_promptfoo.webp" alt="promptfoo 评测平台实况：7 条用例逐条判定">
       <div class="ui-cap"><b>LLM 输出评测平台实况 · promptfoo Web 界面</b><span>7 条用例逐条判定，85.71% passing（6/7）；三个裁判维度 qa_groundering 80% / weekly_causal_quality 100% / weekly_number_fidelity 100%，每条带 PASS/FAIL 徽章、裁判评分与延迟。评测不是自说自话——同一套用例可被任何人复跑复核。</span></div>
     </a>
-    <a class="card pf-block" href="../assets/pf_fail_detail.png" target="_blank">
-      <img src="../assets/pf_fail_detail.png" alt="FAIL 用例特写：裁判理由原文">
+    <a class="card pf-block" href="../assets/pf_fail_detail.webp" target="_blank">
+      <img loading="lazy" decoding="async" src="../assets/pf_fail_detail.webp" alt="FAIL 用例特写：裁判理由原文">
       <div class="ui-cap"><b>唯一 FAIL 用例特写 · 裁判理由原文</b><span>「事故根因」问答被判失败：模型引用的归因口径与知识库 P1·REV-006 片段冲突，qa_groundering 0.60 未过 0.7 阈值——「让缺陷无处可藏」不是口号，是这张截图里写着的结论。</span></div>
     </a>
     <div class="callout"><b>为什么测试纪律是 AI PM 的核心能力：</b>LLM 输出评测是 6/7 而不是 7/7——「事故根因」问答暴露了知识库内两个归因口径冲突的真实缺陷，已被评测定位、修复路径明确。评测的价值不是全绿，是<b>让缺陷无处可藏</b>。</div>
@@ -243,22 +243,22 @@ footer .fine{margin-top:18px;padding-top:13px;border-top:1px solid rgba(255,255,
 
 <script>
 const DOCS = [
-  {no:"000", t:"README · 档案总览", d:"演练定位、构造示例看板、AI 项目与传统项目的差异", img:"assets/shots/doc_00_readme.png", href:"docs/doc_00_readme.html"},
-  {no:"001", t:"项目章程", d:"目标、成功标准、干系人、预算、里程碑与 WBS 一级", img:"assets/shots/doc_01_charter.png", href:"docs/doc_01_charter.html"},
-  {no:"002", t:"Agent 任务定义与需求规格", d:"6 类意图、8 个工具、权限矩阵、验收口径与拒答边界", img:"assets/shots/doc_02_agent_spec.png", href:"docs/doc_02_agent_spec.html"},
-  {no:"003", t:"RAG 知识库与数据治理规范", d:"切片策略、数据血缘、客户隔离、embedding 版本迁移", img:"assets/shots/doc_03_rag_governance.png", href:"docs/doc_03_rag_governance.html"},
-  {no:"004", t:"Prompt 与行为契约版本台账", d:"行为契约、Prompt 版本矩阵、变更必附回归评测", img:"assets/shots/doc_04_prompt_ledger.png", href:"docs/doc_04_prompt_ledger.html"},
-  {no:"005", t:"评测体系与评测报告", d:"380 条断言级评测集、六轮评测、双盲抽检方法", img:"assets/shots/doc_05_evaluation.png", href:"docs/doc_05_evaluation.html", core:true},
-  {no:"006", t:"风险登记册与 AI 合规清单", d:"12 条风险、合规红线、提示注入防护", img:"assets/shots/doc_06_risk_compliance.png", href:"docs/doc_06_risk_compliance.html"},
-  {no:"007", t:"成本模型与单位经济", d:"单篇成本拆解、模型路由、成本即质量前哨", img:"assets/shots/doc_07_cost_model.png", href:"docs/doc_07_cost_model.html", core:true},
-  {no:"008", t:"灰度发布与线上监控 SOP", d:"三级告警、在线评测、三层回滚开关、值班升级", img:"assets/shots/doc_08_ga_sop.png", href:"docs/doc_08_ga_sop.html"},
-  {no:"009", t:"周报与变更记录合集", d:"5 期周报 + 5 张变更单（含 GA 主动推迟）", img:"assets/shots/doc_09_weekly_cr.png", href:"docs/doc_09_weekly_cr.html"},
-  {no:"010", t:"验收与结项报告", d:"12 项验收对照、遗留问题、签署", img:"assets/shots/doc_10_acceptance.png", href:"docs/doc_10_acceptance.html"},
-  {no:"011", t:"项目复盘报告", d:"目标对照、两条 5Why、六条量化教训", img:"assets/shots/doc_11_retrospective.png", href:"docs/doc_11_retrospective.html", core:true},
+  {no:"000", t:"README · 档案总览", d:"演练定位、构造示例看板、AI 项目与传统项目的差异", img:"assets/shots/doc_00_readme.webp", href:"docs/doc_00_readme.html"},
+  {no:"001", t:"项目章程", d:"目标、成功标准、干系人、预算、里程碑与 WBS 一级", img:"assets/shots/doc_01_charter.webp", href:"docs/doc_01_charter.html"},
+  {no:"002", t:"Agent 任务定义与需求规格", d:"6 类意图、8 个工具、权限矩阵、验收口径与拒答边界", img:"assets/shots/doc_02_agent_spec.webp", href:"docs/doc_02_agent_spec.html"},
+  {no:"003", t:"RAG 知识库与数据治理规范", d:"切片策略、数据血缘、客户隔离、embedding 版本迁移", img:"assets/shots/doc_03_rag_governance.webp", href:"docs/doc_03_rag_governance.html"},
+  {no:"004", t:"Prompt 与行为契约版本台账", d:"行为契约、Prompt 版本矩阵、变更必附回归评测", img:"assets/shots/doc_04_prompt_ledger.webp", href:"docs/doc_04_prompt_ledger.html"},
+  {no:"005", t:"评测体系与评测报告", d:"380 条断言级评测集、六轮评测、双盲抽检方法", img:"assets/shots/doc_05_evaluation.webp", href:"docs/doc_05_evaluation.html", core:true},
+  {no:"006", t:"风险登记册与 AI 合规清单", d:"12 条风险、合规红线、提示注入防护", img:"assets/shots/doc_06_risk_compliance.webp", href:"docs/doc_06_risk_compliance.html"},
+  {no:"007", t:"成本模型与单位经济", d:"单篇成本拆解、模型路由、成本即质量前哨", img:"assets/shots/doc_07_cost_model.webp", href:"docs/doc_07_cost_model.html", core:true},
+  {no:"008", t:"灰度发布与线上监控 SOP", d:"三级告警、在线评测、三层回滚开关、值班升级", img:"assets/shots/doc_08_ga_sop.webp", href:"docs/doc_08_ga_sop.html"},
+  {no:"009", t:"周报与变更记录合集", d:"5 期周报 + 5 张变更单（含 GA 主动推迟）", img:"assets/shots/doc_09_weekly_cr.webp", href:"docs/doc_09_weekly_cr.html"},
+  {no:"010", t:"验收与结项报告", d:"12 项验收对照、遗留问题、签署", img:"assets/shots/doc_10_acceptance.webp", href:"docs/doc_10_acceptance.html"},
+  {no:"011", t:"项目复盘报告", d:"目标对照、两条 5Why、六条量化教训", img:"assets/shots/doc_11_retrospective.webp", href:"docs/doc_11_retrospective.html", core:true},
 ];
 document.getElementById("archiveGrid").innerHTML = DOCS.map(a => `
   <a class="card arc-card" href="${a.href}" target="_blank">
-    <div class="arc-shot"><img src="${a.img}" alt="${a.t}"></div>
+    <div class="arc-shot"><img loading="lazy" decoding="async" src="${a.img}" alt="${a.t}"></div>
     <div class="arc-body">
       <span class="doc-no" style="color:var(--primary)">TRD-PM-${a.no} · 构造示例</span>
       <h3>${a.t}</h3>
